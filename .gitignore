@@ -1,0 +1,16 @@
+# dependencies
+site/node_modules/
+node_modules/
+
+# build output
+site/dist/
+dist/
+
+# logs / os
+*.log
+.DS_Store
+npm-debug.log*
+
+# editor
+.vscode/
+.idea/
