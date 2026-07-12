@@ -57,7 +57,10 @@ With Provenance).
   more distance = the beam travels farther = smoother, and room for card + animation to coexist).
 - **Checkpoint sync:** beam progress must be re-anchored so light PARKS at each checkpoint during its
   card dwell and travels only during transitions.
-- **Floor:** replace random zigzags with ONE curated geometric quarter-arc curve (VECTR's W→S sweep).
+- **Floor / light-path:** replace random zigzags. LOCKED = **Option C**: elegant flowing arcs
+  (VECTR-style curated curves) as the main language, snapping to clean geometric angles right at each
+  port where the beam "docks" into an asset. Premium on the open road, technical at the checkpoints.
+  The floor guide-curve echoes this path.
 - **Checkpoint list UI:** build the bottom-left `01–05` list with VECTR transition behavior.
 - **Asset sourcing:** IMPORT low-poly packs (Poly Haven / Sketchfab via Blender MCP), reskin to
   palette. Custom-model only the hospital (done) + the protocol ring. Avoid modeling everything.
