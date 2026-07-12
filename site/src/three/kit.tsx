@@ -5,6 +5,12 @@ import { useGLTF, Billboard } from '@react-three/drei'
 
 const BASE = import.meta.env.BASE_URL
 
+// one shared monochrome material — VECTR-style white world, geometry does the detail
+const KIT_WHITE = new THREE.MeshStandardMaterial({
+  color: '#f7fafd',
+  roughness: 0.92,
+})
+
 export function KitModel({
   file,
   x,
@@ -19,7 +25,15 @@ export function KitModel({
   rotY?: number
 }) {
   const { scene } = useGLTF(`${BASE}models/kit/${file}.glb`)
-  const inst = useMemo(() => scene.clone(true), [scene])
+  const inst = useMemo(() => {
+    const c = scene.clone(true)
+    c.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) {
+        ;(o as THREE.Mesh).material = KIT_WHITE
+      }
+    })
+    return c
+  }, [scene])
   return (
     <primitive
       object={inst}
