@@ -78,6 +78,19 @@ With Provenance).
 8. Logos on integration kiosks.
 9. Verify (zoom-independence, checkpoint sync, mobile) → screenshots. No deploy without go-ahead.
 
+## CAPABILITY ACCURACY FIX (Saugat, 2026-07-12) — required in Session 3
+Gmail = DRAFTS emails (live), not sends. Calendar = CREATES events (live), not confirms/RSVPs.
+Sending and confirming always require a human. Frame this as a trust/governance feature ("nothing
+leaves the building without a human"), not a limitation.
+- **Fix live site copy** (currently wrong, carried over from v2.0-s1/s2):
+  - `site/src/sections/Agentic.tsx:33` — `'Gmail, read + send'` → `'Gmail, read + draft'`
+  - `site/src/sections/Agentic.tsx:78` — "sends the email" → "drafts the email"
+  - Add a Calendar capability line: `'Google Calendar, create events'` (live), with the
+    human-in-the-loop note surfaced near the capability list, not buried.
+- Session 3 copy draft (`session3-copy.md`) already corrected to match.
+- `logos/google-calendar.svg` already sourced; default it to whichever tag matches (LIVE, per this
+  clarification — Calendar creation was confirmed working, unlike the earlier draft's uncertainty).
+
 ## PERFORMANCE — a first-class requirement (Saugat, 2026-07-12)
 The site currently feels sluggish/unpolished. Target: **rock-solid 60 FPS, aim 75–120** where the
 display allows. Smoothness is as important as visuals.

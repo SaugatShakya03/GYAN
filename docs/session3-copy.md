@@ -47,9 +47,18 @@
 ## ● 04 Agentic Integrations  (fork + logos: Gmail, Drive, Docs, Sheets, Calendar, Notion)
 - Kicker: Beyond the answer
 - H3: **From answer to action, in the tools you already use.**
-- Body: Once the answer is proven, Gyan can act on it. It writes the report in Notion, sends the
-  email, updates the sheet, books the review. One place, one trail, every step logged.
+- Body: Once the answer is proven, Gyan can act on it. It writes the report in Notion, drafts the
+  email, updates the sheet, creates the calendar hold. One place, one trail, every step logged.
+- Human-in-the-loop note: Gyan drafts and creates. A person still sends, confirms, and RSVPs.
+  Every outbound or confirming action waits for a human. Nothing leaves the building on its own.
 - Tags: Live today / On the roadmap (unchanged split)
+
+CAPABILITY BOUNDARY (accurate as of 2026-07-12, confirmed by Saugat):
+- Gmail: DRAFTS emails (live). Sending requires human approval, not autonomous.
+- Google Calendar: CREATES events (live). Confirmations/RSVPs require a human, not autonomous.
+- This applies everywhere the site describes Gmail/Calendar actions. Never say "sends the email"
+  or "books the review" as an autonomous action. Say "drafts" / "creates a hold," and call out the
+  human-in-the-loop gate explicitly as a feature.
 
 ## ● 05 Response with Provenance  (bloom; the handoff document returns to the CCO)
 - Kicker: The handoff
