@@ -135,6 +135,28 @@ world-class / award-winning. Verdict: promising start, lots still to do.
   Options (see chat): (a) in-app browser network/DOM inspection [no setup, best for a WebGL site],
   (b) Firecrawl MCP or free playground [good for copy/structure, limited for compiled WebGL].
 
+## VECTR TEARDOWN (browser recon, 2026-07-11) — the fidelity target
+Confirmed stack (from vendor bundle + DOM):
+- **Framework:** Astro (static). **Render:** raw **Three.js** (WebGLRenderer, BufferGeometry).
+- **Scroll:** **Lenis** + **GSAP ScrollTrigger** (same trio we already use; R3F is Three.js under the hood → we are architecturally aligned).
+- **3D assets:** the ENTIRE world is pre-modeled GLB, NOT procedural:
+  - `nuclear_staffing_noHumans.glb` (~2.1 MB) = the whole isometric city/scene.
+  - `workers.glb` (~0.41 MB) = the little people.
+  - Loaded via **GLTFLoader + DRACOLoader** (Draco-compressed, `draco_decoder.wasm`).
+- **Font:** **Roboto** (this is the "gives Google" feel Saugat liked — Roboto is Google's typeface).
+- **Colors:** page base `#D0E1EB` (light blue, NOT gray), text `#050419` (near-black navy).
+- **Scroll length:** ~9,300px (~13 screens) at 1280×720. One `<canvas>`.
+
+### Implications for V2 (critical)
+1. **Model the scene, don't primitive it.** Our "random blocks" problem is exactly because we built
+   from primitives while VECTR loads a crafted GLB. V2: build the hospital + props in **Blender (MCP)**,
+   export **Draco-compressed GLB**, load with `useGLTF`/`DRACOLoader`. This is THE fidelity unlock.
+2. **Palette fix is concrete:** move base toward `#D0E1EB` (true light blue), text `#050419`. Ours read
+   steely because it was too desaturated + tone mapping. Match these.
+3. **Typography option:** Roboto delivers the clean "Google" feel Saugat liked. Consider Roboto for body
+   (keep a stronger display face for headlines, or test Roboto throughout).
+4. Our engine choice (R3F + GSAP + Lenis) already matches VECTR. Keep it. The gap was ASSETS, not tech.
+
 ## STATUS
 - v1.0 committed + tagged in git. V2 work starts on a branch off v1.0.
 - Next build session: Fable 5 (after limit reset). This doc + build-plan.md drive it.
