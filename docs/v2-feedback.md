@@ -1,0 +1,126 @@
+# GYAN — V1 Review & V2 Direction
+**Version:** logged 2026-07-11 · from Saugat's first-viewer walkthrough of v1.0
+**Overall:** 4/5. Strong foundation, far beyond hand-built. Needs a real second pass to reach
+world-class / award-winning. Verdict: promising start, lots still to do.
+
+> Review method: Saugat walked it as a first-time enterprise viewer (CTO lens), reacting live.
+> Treat every point below as a requirement for V2 unless we explicitly renegotiate it.
+
+---
+
+## GLOBAL RULES (apply everywhere)
+1. **NO EM DASHES. ANYWHERE.** Hard rule. Use periods, commas, or restructure. (Repeated many times.)
+2. **Kill the AI-slop voice.** Copy must read like a polished human presentation, not GPT output.
+   Professional, enterprise, cohesive. Set scenes and problems deliberately.
+3. **Standalone story.** The site must NOT reference the thesis / study / "Q16" / "40-question bank"
+   mid-scroll. A visitor scrolls and simply understands the product. Mention the thesis ONLY at the
+   very end ("derived from research, request it to read more").
+4. **Less reading, more show.** Especially the hero: first screen = tagline only. Reading begins on scroll.
+5. **Brighter, bluer.** Current palette reads steely-gray, not blue. Push blue/white/red saturation and
+   brightness. It must feel bright and clean (Google-clean), not bland/gray.
+6. **Legible 3D.** Right now the isometric models "look like random blocks." Every scene must be a
+   recognizable, LABELED thing (a hospital, a labeled pipeline, named capability buildings with logos).
+   Add notations / labels / callouts so the viewer knows what they're looking at.
+7. **Text cards: LEFT side, smaller, never blocking the focal animation.** One-sided flow like VECTR.
+   Current cards are bigger than VECTR's and sometimes sit on the right and cover the building we're following.
+8. **No VECTR rip-offs.** Windmills must go (direct copy). Find original ambient/atmosphere instead.
+
+## POSITIVES (keep / protect)
+- The scroll movement and feel when descending. Good.
+- "A confident wrong answer is worse than no answer." Keep.
+- "LLMs hallucinate." Keep.
+- Color of the copy, the font. Likes it. "Gives Google." (Clean modern aesthetic is the target.)
+- Header: GYAN top-left, nav (Story / Evidence / Capabilities / About). Good.
+- Ambient background animation that continues is fine IN PRINCIPLE (just not windmills, not the harsh dots).
+- "The difference was never the answer. It was the proof." Likes the line (but reposition, see Split).
+- Outro: "One brain across the stack. Every answer carries its evidence. Every action leaves a trail.
+  Intelligence you can prove." Likes it. Keep.
+- About/footer: request-thesis CTA, LinkedIn, demo teaser, "every pixel is code" note. All fine.
+
+---
+
+## SECTION-BY-SECTION
+
+### Hero (§0)
+- "Both systems can answer" is CONFUSING. Viewer doesn't know what the two systems are. Reads as a riddle.
+- "Only one can prove it" / "Intelligence you can prove" = liked. Keep the "prove" idea.
+- Must be enterprise-facing from the very first glimpse. Rework the tagline for instant clarity.
+- Remove the paragraph of sub-copy from the first screen. Tagline first; explanation on scroll.
+- Colors too gray. Windmills = remove. Dotted blue grid = remove from default state (see Interactivity).
+- 3D reads as random blocks; make it meaningful.
+
+### Interactivity (NEW requirement)
+- The glowing blue dot-grid must NOT be always-on. It should appear ONLY on interaction
+  (click / drag / hover), not constantly. Currently too strong, hurts the eyes.
+- Capability buildings (§8) should be CLICKABLE. Click a building → advanced tooltip → lists that
+  integration's capabilities. Put real LOGOS on top (Google, Gmail, Drive, Notion, Slack, etc.).
+
+### Stakes (§1) — mostly liked, light edits
+- Reword: instead of "In most settings that's an inconvenience," name the sectors:
+  "In sectors like healthcare, finance, and compliance it is a liability, where decisions rest on
+  figures that must trace back to source records." (Remove em dashes.)
+- Shrink the text block toward VECTR proportions (currently too big).
+
+### Header
+- "Request the thesis" button has blue text on a black background = bad contrast. Fix (white text on dark,
+  or restyle entirely).
+
+### Meridian (§2)
+- Card appears on the RIGHT and blocks the first checkpoint building. Move to LEFT; never cover the focal model.
+- Turn the scattered buildings INTO a coherent HEALTHCARE FACILITY (it is Meridian Health). No random scatter.
+- Copy screams AI. Rewrite as a professional, scene-setting problem statement. Length is fine; phrasing isn't.
+  Must feel cohesive, like a confident presenter setting up the problem.
+
+### Camera / journey feel
+- Camera sits too high/far: you can barely see the red line move, and you lose sight of the building.
+- A separate building bobs in the distance with nothing happening near it (dead motion). Avoid empty focus.
+- Text cards risk covering the very animation we are following. Frame each beat so the model + line + card coexist.
+
+### Node 01 "The Ask" (§3)
+- Remove ALL thesis jargon: "Q16," "40-question bank," "multi-hop query," "drop one filter, 3,035 → 18,269."
+  A CTO does not care and it breaks immersion. Keep it SHORT and punchy: what can it do, in plain terms.
+
+### Node 02 "Retrieve" (§4)
+- The data-line/head travels ONTO and BLOCKS the O2 building. Reframe so it does not occlude the target.
+- Next target is empty space, so the following model "appears from nowhere." Ensure continuity.
+- "The question becomes evidence," "document IDs," "Claude calls the server" = not landing for a lay viewer.
+- Desired: a clear FLOW / DIAGRAM feel with small callouts ("here's what happens here, then here"), so the
+  pipeline is legible step by step. Make the mechanism visible, not narrated abstractly.
+
+### Node 03 "Prove" (§5)
+- "Every claim leaves a trail," "Enterprise Response Framework" = not making sense as-is. Make it concrete/visual.
+
+### Split (§6)
+- "Different physics" is wrong word. Use "architecture." (e.g., "Same model. Same question. Different architecture.")
+- "The difference was never the answer. It was the proof." = liked, but move it ABOVE the baseline/Gyan detail,
+  not below it. Lead with the line.
+- NEW: add a side note answering the obvious objection: "People always ask, won't AI just get accurate enough
+  that this stops mattering?" Answer: accuracy was never the problem. This is a different category (provability).
+
+### Evidence (§7)
+- "The gap isn't incremental. It's categorical." = liked. Pair it with the accuracy-vs-category framing above.
+
+### Agentic (§8)
+- "Answers are the beginning. Gyan executes." = disliked. Rewrite.
+- Live Today (green) / On the Roadmap (blue) = liked concept.
+- Reorganize: put all GREEN (live) buildings on one side, all BLUE (roadmap) on the other. Hover/click a
+  building to reveal what it is and its capabilities (advanced tooltip / expandable). Logos on top.
+- "Sense / Reason / Execute / Govern / Orchestrate" = reads as empty jargon. Replace with clear, concrete
+  language a non-technical exec instantly understands. Show the tools (Gmail, Drive, Notion, Slack) by logo.
+
+### Outro (§9) + About (§10)
+- Outro liked. Keep. Remove any em dashes in it and the footer.
+- About/footer content fine.
+
+---
+
+## OPEN DECISIONS FOR SAUGAT (before V2 build)
+1. New hero tagline direction (enterprise-clear, keep the "prove" idea).
+2. Ambient replacement for windmills (what atmosphere, if any).
+3. Interactivity scope for V2: is click-to-reveal capabilities + interactive dot-grid in V2, or staged?
+4. How literal should scenes be (a real hospital model, real product logos) vs. stylized-but-labeled.
+5. Saugat may extract deeper VECTR implementation detail via a toolkit to guide fidelity.
+
+## STATUS
+- v1.0 committed + tagged in git. V2 work starts on a branch off v1.0.
+- Next build session: Fable 5 (after limit reset). This doc + build-plan.md drive it.
