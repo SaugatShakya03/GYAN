@@ -6,6 +6,7 @@ import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { journeyAt, scrollState } from '../lib/store'
 import { FORK_POINTS, NODES } from './map'
+import { KitModel, LogoBillboard } from './kit'
 
 /* ---------- shared materials ---------- */
 const WHITE = new THREE.MeshStandardMaterial({ color: '#fbfdff', roughness: 0.92 })
@@ -429,7 +430,16 @@ export function ProtocolRing() {
   )
 }
 
-/* ---------- cp4: integrations fork ---------- */
+/* ---------- cp4: integrations fork (Kenney kiosks + brand logos) ---------- */
+const KIOSKS: { file: string; logo: string }[] = [
+  { file: 'c-building-a', logo: 'gmail' },
+  { file: 'c-building-b', logo: 'drive' },
+  { file: 'c-building-c', logo: 'docs' },
+  { file: 'c-building-d', logo: 'sheets' },
+  { file: 'c-building-e', logo: 'calendar' },
+  { file: 'c-building-f', logo: 'notion' },
+]
+
 export function ForkField() {
   const { x, z } = NODES.cp4
   return (
@@ -440,16 +450,20 @@ export function ForkField() {
           <octahedronGeometry args={[0.5, 0]} />
         </mesh>
       </group>
-      {FORK_POINTS.map(([kx, kz], i) => (
-        <group key={i} position={[kx, 0, kz]}>
-          <mesh position={[0, 1.1, 0]} material={WHITE}>
-            <boxGeometry args={[2.0, 2.2, 2.0]} />
-          </mesh>
-          <mesh position={[0, 2.36, 0]} material={i % 2 === 0 ? COB_ROOF : CORAL}>
-            <boxGeometry args={[1.4, 0.3, 1.4]} />
-          </mesh>
-        </group>
-      ))}
+      <Suspense fallback={null}>
+        {FORK_POINTS.map(([kx, kz], i) => (
+          <group key={i}>
+            <KitModel
+              file={KIOSKS[i].file}
+              x={kx}
+              z={kz}
+              scale={2.6}
+              rotY={Math.atan2(z - kz, x - kx) + Math.PI / 2}
+            />
+            <LogoBillboard logo={KIOSKS[i].logo} x={kx} z={kz} y={4.6} />
+          </group>
+        ))}
+      </Suspense>
     </group>
   )
 }

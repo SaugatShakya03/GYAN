@@ -1,9 +1,10 @@
 // Assembles the full isometric world on the new 210-unit journey spine.
+import { Suspense } from 'react'
 import DotFloor from './DotFloor'
 import DataLine from './DataLine'
+import { KitModel } from './kit'
 import {
   AnandaGyanServer,
-  Building,
   ClaudeGlyph,
   ContainerYard,
   ForkField,
@@ -43,14 +44,16 @@ export default function World() {
       <ShadowBlob x={NODES.cp4.x} z={NODES.cp4.z} r={17} />
       <ShadowBlob x={NODES.cp5.x} z={NODES.cp5.z} r={9} />
 
-      {/* — hero city (origin) — */}
-      <Building x={0} z={0} w={3.2} h={8.5} d={3.2} tiers={3} />
-      <Building x={4.6} z={2.2} w={3.4} h={5.6} d={3.4} tiers={2} />
-      <Building x={-3.6} z={4.4} w={2.6} h={6.6} d={2.6} tiers={2} />
-      <Building x={1.4} z={6.2} w={2.4} h={3.6} d={2.4} tiers={1} />
-      <Building x={-5.2} z={-3.4} w={2.8} h={4.6} d={2.8} tiers={2} />
-      <Building x={12} z={-8} w={2.4} h={3.2} d={2.4} tiers={1} />
-      <Building x={16} z={-4.5} w={2.0} h={2.6} d={2.0} tiers={1} />
+      {/* — hero city (origin): Kenney skyline — */}
+      <Suspense fallback={null}>
+        <KitModel file="c-building-skyscraper-a" x={0} z={0} scale={3.4} />
+        <KitModel file="c-building-skyscraper-c" x={5} z={2.4} scale={3} rotY={0.6} />
+        <KitModel file="c-building-skyscraper-e" x={-4} z={4.6} scale={2.8} rotY={-0.4} />
+        <KitModel file="c-building-b" x={1.6} z={6.6} scale={2.6} />
+        <KitModel file="c-building-skyscraper-d" x={-5.4} z={-3.6} scale={2.6} rotY={0.9} />
+        <KitModel file="c-building-g" x={12} z={-8} scale={2.6} />
+        <KitModel file="c-building-h" x={16} z={-4.5} scale={2.4} rotY={0.5} />
+      </Suspense>
       <ContainerYard x={13} z={7} />
 
       {/* — journey checkpoints — */}
@@ -62,12 +65,14 @@ export default function World() {
       <HandoffPedestal />
 
       {/* distant filler so travel legs aren't empty */}
-      <Building x={-26} z={-12} w={2.6} h={4} d={2.6} tiers={1} />
-      <Building x={-60} z={22} w={2.4} h={3.4} d={2.4} tiers={1} />
-      <Building x={-84} z={-14} w={2.8} h={5} d={2.8} tiers={2} />
-      <Building x={-118} z={18} w={2.4} h={3.6} d={2.4} tiers={1} />
-      <Building x={-152} z={-16} w={2.6} h={4.2} d={2.6} tiers={1} />
-      <Building x={-190} z={22} w={2.4} h={3.2} d={2.4} tiers={1} />
+      <Suspense fallback={null}>
+        <KitModel file="c-low-detail-building-a" x={-26} z={-12} scale={2.8} />
+        <KitModel file="c-low-detail-building-b" x={-60} z={24} scale={2.6} rotY={0.7} />
+        <KitModel file="c-low-detail-building-wide-a" x={-84} z={-15} scale={2.8} />
+        <KitModel file="c-low-detail-building-a" x={-118} z={20} scale={2.4} rotY={-0.5} />
+        <KitModel file="c-low-detail-building-b" x={-152} z={-17} scale={2.7} />
+        <KitModel file="c-low-detail-building-wide-a" x={-190} z={24} scale={2.5} rotY={0.6} />
+      </Suspense>
 
       {/* ambient life */}
       <People
