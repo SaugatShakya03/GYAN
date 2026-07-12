@@ -157,6 +157,27 @@ Confirmed stack (from vendor bundle + DOM):
    (keep a stronger display face for headlines, or test Roboto throughout).
 4. Our engine choice (R3F + GSAP + Lenis) already matches VECTR. Keep it. The gap was ASSETS, not tech.
 
+## V2 SPLIT INTO 2 FABLE SESSIONS (locked 2026-07-12)
+**Session 1 — copy, camera, palette, line (build on existing primitive geometry, no Blender):**
+- Full copy rewrite: kill AI-voice, em dashes, all thesis jargon (Q16/40-question/multi-hop mentions
+  removed from mid-scroll; research mentioned once at the very end). Presenter tone throughout.
+- Hero = Direction A: `Enterprise answers you can prove.` Tagline-only first screen.
+- Palette → base `#D0E1EB`, text `#050419` (VECTR-matched true light blue). Test Roboto.
+- Camera: pull closer so line + focal model always both visible; no dead empty-space beats.
+- Cards: always LEFT, smaller (VECTR proportions), never occlude the model being followed.
+- **Data-line → gold fiber-optic beam.** Multi-strand (not one line), shimmer/glitter travel shader,
+  zig-zag path, reads as light/fiber-optics rather than a flat coral tube. Replaces coral entirely.
+- Ambient replacement for windmills = shader/particle light-motes (pure code, no Blender needed).
+- Windmills removed.
+- Interactive dot-grid dimming (calm default, no Blender needed) — do in Session 1 if time allows.
+
+**Session 2 — Blender-modeled assets:**
+- Model the Meridian hospital (recognizable healthcare building, labeled massing) in Blender via MCP.
+- Model capability/journey buildings as needed.
+- Export Draco-compressed GLB, load via useGLTF/DRACOLoader, swap in for primitive geometry.
+- Logos on capability buildings = still V3, NOT this session.
+
 ## STATUS
 - v1.0 committed + tagged in git. V2 work starts on a branch off v1.0.
-- Next build session: Fable 5 (after limit reset). This doc + build-plan.md drive it.
+- Blender MCP confirmed LIVE and connected (2026-07-12).
+- Next: Session 1 build on Fable Ultracode. This doc + build-plan.md drive it.
