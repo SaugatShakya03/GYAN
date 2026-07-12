@@ -4,10 +4,10 @@ type Cap = [string, 'live' | 'road']
 
 const GROUPS: { name: string; sub: string; caps: Cap[] }[] = [
   {
-    name: 'Sense',
-    sub: 'One governed view across the knowledge estate.',
+    name: 'Where it looks',
+    sub: 'One governed view across everything the company knows.',
     caps: [
-      ['RAG over ChromaDB — 55,500 records', 'live'],
+      ['Company knowledge base, 55,500 records', 'live'],
       ['Pre-authorized doc sets + Google Drive', 'live'],
       ['Web search', 'live'],
       ['SQL warehouse', 'road'],
@@ -15,32 +15,32 @@ const GROUPS: { name: string; sub: string; caps: Cap[] }[] = [
     ],
   },
   {
-    name: 'Reason',
+    name: 'How it thinks',
     sub: 'Analytical depth with the receipts attached.',
     caps: [
       ['Multi-hop analytical queries', 'live'],
       ['Six-step citation protocol', 'live'],
       ['Confidence calibration + outlier flags', 'live'],
       ['Trend detection', 'live'],
-      ['Forecasting — human-in-the-loop', 'road'],
+      ['Forecasting, with a human in the loop', 'road'],
     ],
   },
   {
-    name: 'Execute',
-    sub: 'From insight to artifact without leaving the loop.',
+    name: 'What it does',
+    sub: 'From insight to finished artifact, without leaving the loop.',
     caps: [
       ['Notion dashboards + version reports', 'live'],
-      ['Gmail — read + send', 'live'],
-      ['Drive / Docs — create + upload', 'live'],
+      ['Gmail, read + send', 'live'],
+      ['Drive / Docs, create + upload', 'live'],
       ['Branded slide decks from templates', 'live'],
-      ['Sheets — update + pull', 'live'],
+      ['Sheets, update + pull', 'live'],
       ['Slack posts', 'road'],
       ['Jira + ticketing', 'road'],
       ['Webhooks', 'road'],
     ],
   },
   {
-    name: 'Orchestrate',
+    name: 'How it scales',
     sub: 'An architecture that grows without rewrites.',
     caps: [
       ['New connectors with zero core-code change', 'live'],
@@ -51,12 +51,12 @@ const GROUPS: { name: string; sub: string; caps: Cap[] }[] = [
     ],
   },
   {
-    name: 'Govern',
+    name: 'How it stays safe',
     sub: 'Access is scoped, delegated, and revocable.',
     caps: [
       ['OAuth 2.0 delegated access', 'live'],
       ['Per-project scoped tools', 'live'],
-      ['Credential isolation — never in code', 'live'],
+      ['Credentials isolated, never in code', 'live'],
       ['HIPAA · SOX · GDPR alignment', 'road'],
     ],
   },
@@ -72,11 +72,12 @@ export default function Agentic() {
           <span className="kicker" data-r>
             Beyond answers
           </span>
-          <h2 data-r>Answers are the beginning. Gyan executes.</h2>
+          <h2 data-r>From answers to action.</h2>
           <p className="lede" data-r>
-            The same server that proves an answer can act on it — write the
-            Notion report, send the Gmail, build the branded deck, update the
-            sheet. One governed hub from question to artifact.
+            The same system that proves an answer can act on it. It writes
+            the report in Notion, sends the email, builds the branded deck,
+            and updates the sheet. One governed hub from question to
+            artifact.
           </p>
           <div className="legend" data-r>
             <span className="live">

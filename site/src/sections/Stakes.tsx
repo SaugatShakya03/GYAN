@@ -12,15 +12,15 @@ export default function Stakes() {
           A confident wrong answer is worse than no answer.
         </h2>
         <p className="lede" data-r>
-          Large language models hallucinate. In most settings that&rsquo;s an
-          inconvenience. In healthcare, finance, and compliance it&rsquo;s a
-          liability — decisions rest on figures that must trace back to source
-          records.
+          Large language models hallucinate. In most work, that is an
+          inconvenience. In sectors like healthcare, finance, and compliance,
+          it is a liability, because every figure has to trace back to a
+          source record.
         </p>
         <p className="lede" data-r>
-          An answer without provenance can&rsquo;t be audited, can&rsquo;t be
-          verified, and can&rsquo;t be defended. Regulated enterprises
-          don&rsquo;t run on faith. They run on proof.
+          An answer without provenance cannot be audited, cannot be verified,
+          and cannot be defended. Regulated enterprises do not run on faith.
+          They run on proof.
         </p>
       </div>
     </section>

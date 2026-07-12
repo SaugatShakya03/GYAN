@@ -1,5 +1,5 @@
-// Journey nodes 01–03: sticky sections whose bullets scrub in with scroll
-// (the VECTR "centerpiece + synced list" mechanic).
+// Journey nodes 01–03: sticky sections whose bullets scrub in with scroll.
+// All cards sit LEFT and stay compact so they never cover the focal model.
 import { useEffect, useRef, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -14,18 +14,9 @@ interface NodeProps {
   body: ReactNode
   quote?: ReactNode
   bullets: ReactNode[]
-  side?: 'left' | 'right'
 }
 
-function JourneyNode({
-  id,
-  num,
-  title,
-  body,
-  quote,
-  bullets,
-  side = 'left',
-}: NodeProps) {
+function JourneyNode({ id, num, title, body, quote, bullets }: NodeProps) {
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -55,7 +46,7 @@ function JourneyNode({
         { opacity: 1, y: 0, stagger: 0.16, duration: 0.26, ease: 'power2.out' },
         0.2,
       )
-      .to({}, { duration: 0.35 }) // dwell tail so bullets finish before leaving
+      .to({}, { duration: 0.35 })
     return () => {
       tl.scrollTrigger?.kill()
       tl.kill()
@@ -64,7 +55,7 @@ function JourneyNode({
 
   return (
     <section className="node" id={id} data-node={id} ref={ref}>
-      <div className={`node-sticky${side === 'right' ? ' right' : ''}`}>
+      <div className="node-sticky">
         <div className="node-card card" style={{ opacity: 0 }}>
           <div className="node-head">
             <span className="node-num">{num}</span>
@@ -91,26 +82,25 @@ export function Ask() {
     <JourneyNode
       id="ask"
       num="01"
-      side="left"
-      title="One question. Three simultaneous conditions."
+      title="One question. Three conditions at once."
       body={
-        <>Meridian&rsquo;s CDO asks Claude in plain English — no SQL, no
-        dashboard, no ticket to the data team.</>
+        <>
+          The Chief Data Officer asks in plain English. No SQL. No dashboard.
+          No ticket to the data team.
+        </>
       }
       quote={
         <>
-          &ldquo;Identify our high-risk patients — Emergency admission,
-          Abnormal test results, and billing above the dataset mean. How many
-          are there, and what do they look like?&rdquo;
+          &ldquo;Identify our high-risk patients. Emergency admissions with
+          abnormal test results and above-average billing. How many are
+          there, and what do they look like?&rdquo;
         </>
       }
       bullets={[
-        <>Q16 from the study&rsquo;s 40-question evaluation bank</>,
-        <>A true multi-hop query: three filters applied at once</>,
-        <>
-          Drop one filter and the cohort balloons from{' '}
-          <b className="mono">3,035</b> to <b className="mono">18,269</b>
-        </>,
+        <>Questions arrive in plain language, straight from the person who
+        needs the answer</>,
+        <>Three conditions resolved together, in a single pass</>,
+        <>No queries to write, no analyst queue to wait in</>,
       ]}
     />
   )
@@ -121,23 +111,24 @@ export function Retrieve() {
     <JourneyNode
       id="retrieve"
       num="02"
-      side="right"
-      title="The question becomes evidence."
+      title="Gyan goes and gets the evidence."
       body={
         <>
-          Claude calls the Gyan MCP server. The question is embedded and
-          matched against all 55,500 records in a ChromaDB vector store — and
-          the most relevant evidence returns with document IDs and similarity
-          scores attached.
+          Behind the scenes, the question is matched against every record the
+          company has authorized. The strongest matches come back as
+          evidence, each one tagged with where it came from.
         </>
       }
       bullets={[
         <>
-          <span className="mono">query_knowledge_base</span> ·{' '}
-          <span className="mono">search_knowledge_base</span>
+          <b>Step 1.</b> The question is turned into a search
         </>,
-        <>Cosine-similarity search, top-K retrieval</>,
-        <>Evidence chunks, not vibes — every passage carries its source</>,
+        <>
+          <b>Step 2.</b> 55,500 records are scanned for the closest matches
+        </>,
+        <>
+          <b>Step 3.</b> The best evidence returns with its source attached
+        </>,
       ]}
     />
   )
@@ -148,19 +139,18 @@ export function Prove() {
     <JourneyNode
       id="prove"
       num="03"
-      side="left"
-      title="Every claim leaves a trail."
+      title="Every claim comes with a receipt."
       body={
         <>
-          The Enterprise Response Framework assembles the answer through a
-          six-step citation protocol — from the opening data-access request to
-          a consolidated source-citation block.
+          Before the answer goes out, Gyan assembles the proof behind it. The
+          exact records used. The calculation it ran. The steps an auditor
+          would follow to check the work.
         </>
       }
       bullets={[
-        <>SQL-equivalent queries and explicit calculation methodology</>,
-        <>Record-level identifiers and retrieval confidence scores</>,
-        <>Step-by-step verification instructions — the report audits itself</>,
+        <>A six-step citation protocol on every analytical answer</>,
+        <>Record-level identifiers and confidence scores</>,
+        <>Verification steps anyone can replay</>,
       ]}
     />
   )

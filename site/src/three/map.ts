@@ -1,5 +1,9 @@
 // World map — single source of truth for node positions, the data-line path,
 // and camera keyframes. All positions in world units on the ground plane (xz).
+//
+// Camera targets are offset screen-LEFT of each focal model so the model reads
+// on the RIGHT half of the screen while the text card sits LEFT (VECTR layout).
+// screen-right in world space at the 45° base azimuth ≈ (+0.7, 0, -0.7).
 
 import type { SectionId } from '../lib/store'
 
@@ -13,30 +17,32 @@ export const NODES = {
   fork: { x: -130, z: -2 },
 } as const
 
-/** main coral data-line waypoints (y added when the curve is built) */
+/** main data-line waypoints (y added when the curve is built).
+ *  Points near nodes skirt their camera-facing (+x,+z) side so the beam
+ *  never travels over a focal building. */
 export const LINE_POINTS: [number, number][] = [
   [4, 3],
   [-3, 6.5],
   [-11, 3],
   [-18, 8],
-  [-24, 15],
-  [-30, 16.5],
+  [-23, 16],
+  [-29, 18],
   [-35, 10],
   [-40, 1],
-  [-46, -3.2],
-  [-52, -5],
+  [-44.5, -1.2],
+  [-52, -4.5],
   [-58, 1],
-  [-63, 9],
-  [-66, 11.4],
-  [-71, 13],
-  [-77, 8],
-  [-83, 0.5],
-  [-88, -1.6],
-  [-94, -1],
+  [-62.5, 9],
+  [-63.5, 14.5],
+  [-69.5, 15.8],
+  [-77, 9],
+  [-83, 1.5],
+  [-85.8, 0.4],
+  [-94, -0.5],
   [-100, 5],
-  [-105, 10.4],
-  [-108, 11.4],
-  [-114, 9],
+  [-104.5, 12],
+  [-106.5, 13.8],
+  [-114, 10],
   [-121, 3],
   [-130, -1.4],
 ]
@@ -61,15 +67,15 @@ export interface CamKey {
 const D = (deg: number) => (deg * Math.PI) / 180
 
 export const CAM_KEYS: Record<SectionId, CamKey> = {
-  hero: { target: [3, 0, 2], zoom: 26, az: D(0) },
-  stakes: { target: [-8, 0, 5], zoom: 23, az: D(7) },
-  meridian: { target: [-26, 0, 13], zoom: 30, az: D(15) },
-  ask: { target: [-46, 0, -3.5], zoom: 40, az: D(-10) },
-  retrieve: { target: [-66, 0, 11], zoom: 35, az: D(16) },
-  prove: { target: [-88, 0, -2], zoom: 38, az: D(-14) },
-  split: { target: [-108, 0, 11], zoom: 31, az: D(10) },
-  evidence: { target: [-118, 0, 4], zoom: 25, az: D(-2) },
-  agentic: { target: [-130, 0, -1], zoom: 18.5, az: D(-16) },
-  outro: { target: [-64, 0, 4], zoom: 10.5, az: D(6) },
-  about: { target: [-64, 0, 4], zoom: 10.5, az: D(6) },
+  hero: { target: [3, 0, 2], zoom: 28, az: D(0) },
+  stakes: { target: [-8, 0, 5], zoom: 26, az: D(7) },
+  meridian: { target: [-30.2, 0, 18.2], zoom: 36, az: D(15) },
+  ask: { target: [-49.5, 0, -0.5], zoom: 46, az: D(-10) },
+  retrieve: { target: [-70.2, 0, 16.2], zoom: 42, az: D(16) },
+  prove: { target: [-91.8, 0, 1.8], zoom: 45, az: D(-14) },
+  split: { target: [-112.2, 0, 16.2], zoom: 36, az: D(10) },
+  evidence: { target: [-118, 0, 4], zoom: 27, az: D(-2) },
+  agentic: { target: [-135.6, 0, 3.6], zoom: 21, az: D(-16) },
+  outro: { target: [-64, 0, 4], zoom: 11, az: D(6) },
+  about: { target: [-64, 0, 4], zoom: 11, az: D(6) },
 }

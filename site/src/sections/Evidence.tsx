@@ -59,7 +59,7 @@ export default function Evidence() {
         <span className="kicker" data-r>
           The evidence
         </span>
-        <h2 data-r>The gap isn&rsquo;t incremental. It&rsquo;s categorical.</h2>
+        <h2 data-r>The gap is not incremental. It is categorical.</h2>
         <div className="stat-grid">
           <div className="stat" data-r>
             <div className="big">
@@ -72,19 +72,19 @@ export default function Evidence() {
               </span>
             </div>
             <p className="sub">
-              Mean citation-traceability score, baseline vs. Gyan, across all
-              40 evaluation questions. The baseline scored zero on every single
-              one.
+              Traceability score without Gyan, then with it, on the same 40
+              questions. Without the architecture: zero citations, every
+              single time.
             </p>
           </div>
           <div className="stat" data-r>
             <div className="big">
-              z = <span className="accent" data-count="4.78">0</span>
+              <span className="accent">p &lt; 0.0001</span>
             </div>
             <p className="sub">
-              Wilcoxon signed-rank test on citation quality —{' '}
-              <b>p &lt; 0.0001</b>, significant far beyond the study&rsquo;s
-              pre-registered α = 0.001.
+              The citation gap is statistically significant by any standard.
+              This is not noise. It is one of the cleanest splits an
+              evaluation can produce.
             </p>
           </div>
           <div className="stat" data-r>
@@ -97,35 +97,30 @@ export default function Evidence() {
               </span>
             </div>
             <p className="sub">
-              From Gyan across all 40 questions — including two deliberate
-              hallucination traps. The baseline produced one, silently.
+              Across every question, including trick questions designed to
+              bait a made-up answer. The model on its own fell for one.
             </p>
           </div>
           <div className="stat" data-r>
             <div className="big">
-              <span data-count="40">0</span>
+              <span data-count="98.75">0</span>
               <span style={{ fontSize: '0.55em', color: 'var(--muted)' }}>
-                questions
+                % accuracy
               </span>
             </div>
             <p className="sub">
-              Scored against precomputed ground truth with two formal
-              hypothesis tests — McNemar&rsquo;s exact and Wilcoxon signed-rank.
+              Verified against ground truth computed directly from the raw
+              data, with the full proof chain attached to every answer.
             </p>
             <div className="bar">
               <i />
             </div>
-            <p className="sub" style={{ marginTop: 8 }}>
-              98.75% overall accuracy, with full provenance.
-            </p>
           </div>
         </div>
         <div className="note" data-r>
-          <b>Read the null result honestly:</b> accuracy stayed statistically
-          on par — by design. The architecture adds provability without
-          costing correctness. The same language model scored 0/4 on citations
-          without Gyan and 3.95/4 with it. Trust isn&rsquo;t a model property.
-          It&rsquo;s infrastructure.
+          <b>Read it honestly:</b> accuracy stayed on par. That is the point.
+          The same model scored zero on traceability without Gyan and 3.95 of
+          4 with it. Trust is not a model property. It is infrastructure.
         </div>
       </div>
     </section>

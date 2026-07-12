@@ -25,18 +25,17 @@ void main() {
   float sp = 2.6;
   vec2 g = fract(vXZ / sp) - 0.5;
   float d = length(g);
-  float dotm = smoothstep(0.24, 0.12, d);
+  float dotm = smoothstep(0.21, 0.11, d);
 
+  // calm by default: dots only wake up near the beam head
   float dh = distance(vXZ, uHead);
-  float df = distance(vXZ, uFocus);
-  float glowHead = exp(-dh * dh / 95.0);
-  float glowFocus = exp(-df * df / 320.0) * 0.16;
-  float shimmer = 0.018 * (sin(uTime * 1.3 + vXZ.x * 0.33 + vXZ.y * 0.29) * 0.5 + 0.5);
+  float glowHead = exp(-dh * dh / 60.0);
+  float shimmer = 0.006 * (sin(uTime * 1.3 + vXZ.x * 0.33 + vXZ.y * 0.29) * 0.5 + 0.5);
 
-  float a = dotm * (glowHead * 1.05 + glowFocus + shimmer);
+  float a = dotm * (glowHead * 0.85 + shimmer);
   if (a < 0.012) discard;
-  vec3 col = mix(uColorA, uColorB, clamp(glowHead * 1.2, 0.0, 1.0));
-  gl_FragColor = vec4(col, min(a, 0.85));
+  vec3 col = mix(uColorA, uColorB, clamp(glowHead * 1.3, 0.0, 1.0));
+  gl_FragColor = vec4(col, min(a, 0.5));
 }
 `
 
@@ -52,8 +51,8 @@ export default function DotFloor() {
           uTime: { value: 0 },
           uHead: { value: new THREE.Vector2(4, 3) },
           uFocus: { value: new THREE.Vector2(2, 2) },
-          uColorA: { value: new THREE.Color('#9fd2f2') },
-          uColorB: { value: new THREE.Color('#2f5bff') },
+          uColorA: { value: new THREE.Color('#aed4ea') },
+          uColorB: { value: new THREE.Color('#eab143') },
         },
       }),
     [],

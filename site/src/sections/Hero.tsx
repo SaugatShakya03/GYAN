@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { scrollState } from '../lib/store'
 
-const WORDS_A = ['Both', 'systems', 'can', 'answer.']
-const WORDS_B = ['Only', 'one', 'can', 'prove', 'it.']
+gsap.registerPlugin(ScrollTrigger)
+
+const WORDS = ['Enterprise', 'answers', 'you', 'can', 'prove.']
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null)
@@ -11,24 +13,51 @@ export default function Hero() {
     const el = ref.current
     if (!el) return
     const words = el.querySelectorAll('.w')
-    const rest = el.querySelectorAll('.hero-rest')
+    const kicker = el.querySelector('.hero-kicker')
+    const cue = el.querySelector('.hero-cue')
+    const sub = el.querySelector('.hero-sub')
     if (scrollState.reduced) {
-      gsap.set([words, rest], { opacity: 1, y: 0 })
+      gsap.set([words, kicker, cue, sub], { opacity: 1, y: 0 })
       return
     }
     const tl = gsap.timeline({ delay: 0.25 })
     tl.fromTo(
-      words,
-      { opacity: 0, y: 42 },
-      { opacity: 1, y: 0, duration: 1.05, ease: 'power3.out', stagger: 0.075 },
-    ).fromTo(
-      rest,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12 },
-      '-=0.45',
+      kicker,
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' },
+    )
+      .fromTo(
+        words,
+        { opacity: 0, y: 44 },
+        { opacity: 1, y: 0, duration: 1.05, ease: 'power3.out', stagger: 0.09 },
+        '-=0.3',
+      )
+      .fromTo(
+        cue,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.8, ease: 'power2.out' },
+        '-=0.35',
+      )
+    // the sub-line appears only once the visitor starts scrolling
+    const subTw = gsap.fromTo(
+      sub,
+      { opacity: 0, y: 24 },
+      {
+        opacity: 1,
+        y: 0,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el.parentElement,
+          start: '4% top',
+          end: '18% top',
+          scrub: 0.4,
+        },
+      },
     )
     return () => {
       tl.kill()
+      subTw.scrollTrigger?.kill()
+      subTw.kill()
     }
   }, [])
 
@@ -36,30 +65,24 @@ export default function Hero() {
     <section className="hero" id="hero" data-node="hero">
       <div className="hero-inner" ref={ref}>
         <div className="hero-glow" />
-        <span className="kicker hero-rest" style={{ opacity: 0 }}>
-          Gyan · Agentic MCP-RAG Architecture
+        <span className="kicker hero-kicker" style={{ opacity: 0 }}>
+          Gyan
         </span>
-        <h1 aria-label="Both systems can answer. Only one can prove it.">
-          {WORDS_A.map((w, i) => (
-            <span className="w" key={`a${i}`} style={{ opacity: 0 }}>
-              {w}
-              {i < WORDS_A.length - 1 ? ' ' : ''}
-            </span>
-          ))}
-          <br />
-          {WORDS_B.map((w, i) => (
-            <span className="w" key={`b${i}`} style={{ opacity: 0 }}>
-              {i === 1 || i === 3 ? <em>{w}</em> : w}
-              {i < WORDS_B.length - 1 ? ' ' : ''}
+        <h1 aria-label="Enterprise answers you can prove.">
+          {WORDS.map((w, i) => (
+            <span key={i}>
+              <span className="w" style={{ opacity: 0 }}>
+                {i === WORDS.length - 1 ? <em>{w}</em> : w}
+              </span>
+              {i < WORDS.length - 1 ? ' ' : ''}
             </span>
           ))}
         </h1>
-        <p className="lede hero-rest" style={{ opacity: 0 }}>
-          Gyan pairs a large language model with retrieval, citation, and
-          execution infrastructure — so every answer arrives with a provenance
-          chain an auditor can follow.
+        <p className="lede hero-sub" style={{ opacity: 0 }}>
+          AI that retrieves the evidence, cites its sources, and leaves an
+          audit trail.
         </p>
-        <div className="hero-cue hero-rest" style={{ opacity: 0 }}>
+        <div className="hero-cue" style={{ opacity: 0 }}>
           <span>Scroll to follow the data</span>
           <i />
         </div>

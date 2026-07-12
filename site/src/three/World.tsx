@@ -8,11 +8,11 @@ import {
   ContainerYard,
   ForkField,
   MeridianCampus,
+  Motes,
   People,
   ProtocolRing,
   ShadowBlob,
   SplitPlatforms,
-  Windmills,
 } from './pieces'
 import { NODES } from './map'
 
@@ -27,7 +27,7 @@ export default function World() {
       {/* ground */}
       <mesh position={[-62, -0.02, 5]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[520, 340]} />
-        <meshStandardMaterial color="#f1f6fb" roughness={1} />
+        <meshStandardMaterial color="#d6e5ef" roughness={1} />
       </mesh>
       <DotFloor />
 
@@ -49,7 +49,8 @@ export default function World() {
       <Building x={-3.6} z={4.4} w={2.6} h={6.6} d={2.6} tiers={2} />
       <Building x={1.4} z={6.2} w={2.4} h={3.6} d={2.4} tiers={1} />
       <Building x={-5.2} z={-3.4} w={2.8} h={4.6} d={2.8} tiers={2} />
-      <Windmills x={13} z={-9} />
+      <Building x={12} z={-8} w={2.4} h={3.2} d={2.4} tiers={1} />
+      <Building x={16} z={-4.5} w={2.0} h={2.6} d={2.0} tiers={1} />
       <ContainerYard x={13} z={7} />
       <People
         spots={[
@@ -81,7 +82,9 @@ export default function World() {
           [NODES.fork.x + 4.4, NODES.fork.z + 6],
         ]}
       />
-      <Windmills x={-142} z={10} count={3} />
+
+      {/* drifting light-motes: quiet, original atmosphere */}
+      <Motes />
     </group>
   )
 }

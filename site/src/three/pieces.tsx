@@ -134,63 +134,50 @@ export function ContainerYard({
   )
 }
 
-/* ---------- windmills (ambient life) ---------- */
-export function Windmills({
-  x,
-  z,
-  count = 6,
-}: {
-  x: number
-  z: number
-  count?: number
-}) {
-  const rotors = useRef<(THREE.Group | null)[]>([])
-  const spots = useMemo(() => {
-    const out: { p: [number, number, number]; s: number; ph: number }[] = []
+/* ---------- ambient light-motes (original atmosphere, replaces windmills) ---------- */
+export function Motes({ count = 70 }: { count?: number }) {
+  const geo = useMemo(() => {
+    const g = new THREE.BufferGeometry()
+    const pos = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
-      out.push({
-        p: [x + (i % 3) * 5.2, 0, z + Math.floor(i / 3) * 5.6 + (i % 2) * 1.4],
-        s: 0.7 + (i % 3) * 0.28,
-        ph: i * 1.7,
-      })
+      pos[i * 3] = -150 + Math.random() * 180
+      pos[i * 3 + 1] = 1 + Math.random() * 6.5
+      pos[i * 3 + 2] = -20 + Math.random() * 48
     }
-    return out
-  }, [x, z, count])
-  useFrame((s) => {
-    if (scrollState.reduced) return
-    const t = s.clock.elapsedTime
-    rotors.current.forEach((r, i) => {
-      if (r) r.rotation.z = t * (0.5 + (i % 3) * 0.22) + spots[i].ph
-    })
-  })
-  return (
-    <group>
-      {spots.map((sp, i) => (
-        <group key={i} position={sp.p}>
-          <mesh position={[0, 2.3, 0]} material={WHITE}>
-            <cylinderGeometry args={[0.1, 0.22, 4.6, 8]} />
-          </mesh>
-          <group
-            ref={(el) => {
-              rotors.current[i] = el
-            }}
-            position={[0, 4.55, 0.3]}
-          >
-            <mesh material={STEEL}>
-              <sphereGeometry args={[0.18, 8, 8]} />
-            </mesh>
-            {[0, 1, 2].map((b) => (
-              <group key={b} rotation={[0, 0, (b * Math.PI * 2) / 3]}>
-                <mesh position={[0, 1.05 * sp.s, 0]} material={WHITE}>
-                  <boxGeometry args={[0.14, 2.1 * sp.s, 0.05]} />
-                </mesh>
-              </group>
-            ))}
-          </group>
-        </group>
-      ))}
-    </group>
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+    return g
+  }, [count])
+  const base = useMemo(() => {
+    const arr = geo.getAttribute('position').array as Float32Array
+    return Float32Array.from(arr)
+  }, [geo])
+  const mat = useMemo(
+    () =>
+      new THREE.PointsMaterial({
+        color: '#fff4da',
+        size: 2.6,
+        sizeAttenuation: false,
+        transparent: true,
+        opacity: 0.4,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    [],
   )
+  const pts = useRef<THREE.Points>(null)
+  useFrame((s) => {
+    if (scrollState.reduced || !pts.current) return
+    const t = s.clock.elapsedTime
+    const attr = pts.current.geometry.getAttribute(
+      'position',
+    ) as THREE.BufferAttribute
+    const arr = attr.array as Float32Array
+    for (let i = 0; i < arr.length / 3; i++) {
+      arr[i * 3 + 1] = base[i * 3 + 1] + Math.sin(t * 0.35 + i * 1.7) * 0.6
+    }
+    attr.needsUpdate = true
+  })
+  return <points ref={pts} geometry={geo} material={mat} />
 }
 
 /* ---------- little people (ambient life) ---------- */
@@ -327,7 +314,7 @@ export function AnandaGyanServer() {
     )
     if (gem.current && !scrollState.reduced) {
       gem.current.rotation.y = t * 0.7
-      gem.current.position.y = 8.9 + Math.sin(t * 1.6) * 0.18
+      gem.current.position.y = 8.9 + Math.sin(t * 1.6) * 0.07
     }
   })
   return (

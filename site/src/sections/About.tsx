@@ -18,15 +18,16 @@ export default function About() {
           </span>
           <h2 data-r>Built end-to-end by one data scientist.</h2>
           <p className="lede" data-r>
-            I&rsquo;m Saugat Shakya — data scientist, College of Wooster
-            &rsquo;26. Gyan is my Independent Study thesis,{' '}
+            I&rsquo;m Saugat Shakya, a data scientist and College of Wooster
+            graduate, class of 2026. Gyan began as my Independent Study
+            thesis,{' '}
             <i>
               &ldquo;Trust but Verify: Evaluating an Agentic MCP-RAG
               Architecture for Reliable Enterprise Intelligence.&rdquo;
             </i>{' '}
-            I designed the architecture, built the MCP server and RAG pipeline,
-            wired the enterprise integrations, and ran the controlled
-            evaluation behind every number on this page.
+            I designed the architecture, built the server and retrieval
+            pipeline, wired the enterprise integrations, and ran the
+            controlled evaluation behind every number on this page.
           </p>
           <div className="cta-row" data-r>
             <a
@@ -45,14 +46,14 @@ export default function About() {
             </a>
           </div>
           <div className="demo-teaser" data-r>
-            <i /> Interactive product demo — coming soon
+            <i /> Interactive product demo, coming soon
           </div>
         </div>
       </div>
       <footer className="footer">
         <span>© 2026 Saugat Shakya · Gyan</span>
         <span className="mono">
-          No AI-generated imagery — every pixel on this page is code. React
+          No AI-generated imagery. Every pixel on this page is code. React
           Three Fiber · GSAP · Lenis
         </span>
       </footer>

@@ -3,27 +3,24 @@ import { useReveal } from '../lib/useReveal'
 export default function Meridian() {
   const ref = useReveal<HTMLElement>()
   return (
-    <section
-      className="statement right"
-      id="meridian"
-      data-node="meridian"
-      ref={ref}
-    >
+    <section className="statement" id="meridian" data-node="meridian" ref={ref}>
       <div className="card">
         <span className="kicker" data-r>
           A working scenario
         </span>
         <h2 data-r>Meet Meridian Health.</h2>
         <p className="lede" data-r>
-          A national hospital network. 55,500 patient records. Knowledge
-          scattered across databases, Drive, Gmail, Notion, and calendars.
-          Meridian&rsquo;s Chief Data Officer doesn&rsquo;t just need answers
-          that sound right — she needs answers that hold up in front of an
-          auditor.
+          Meridian Health runs on data no one person can hold in their head.
+          Patient records in one system. Approvals buried in email. Plans in
+          Notion, schedules across a dozen calendars.
+        </p>
+        <p className="lede" data-r>
+          Its Chief Data Officer does not have an answers problem. She has a
+          proof problem.
         </p>
         <div className="note" data-r>
-          Meridian is illustrative. The records, the questions, and every
-          result that follows are from the actual study.
+          Meridian is a stand-in. Every number and result on this page comes
+          from a real, controlled evaluation.
         </div>
       </div>
     </section>
