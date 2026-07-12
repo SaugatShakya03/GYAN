@@ -75,6 +75,50 @@ With Provenance).
 8. Logos on integration kiosks.
 9. Verify (zoom-independence, checkpoint sync, mobile) → screenshots. No deploy without go-ahead.
 
+## PERFORMANCE — a first-class requirement (Saugat, 2026-07-12)
+The site currently feels sluggish/unpolished. Target: **rock-solid 60 FPS, aim 75–120** where the
+display allows. Smoothness is as important as visuals.
+- Cap/scale DPR sensibly; instance repeated geometry (buildings, kiosks, motes, people); minimize
+  draw calls and material count; frustum-cull; keep bloom cost bounded (mipmap blur, limited levels).
+- Prefer cheap materials; bake shadows as blob decals (already doing). Lazy-load heavy assets.
+- Consider on-demand rendering where the scene is idle, but the beam must keep animating when parked
+  (see beam spec) so likely keep an always-on loop that is highly optimized.
+- Draco-compress all imported GLBs; decimate high-poly imports in Blender before export.
+
+## BEAM VISION — luminous, ethereal, alive (not a flat line)
+Current beam reads static: a yellow tube with a white pulse sliding through. Overhaul to feel
+volumetric and ethereal:
+- **Layered glow:** bright white-gold core + soft gold halo + additive bloom, so it reads as LIGHT,
+  not a painted tube. Lean on postprocessing bloom around the beam specifically.
+- **Traveling:** energetic luminous flow + sparkle particles drifting along/off the beam.
+- **Parked at a checkpoint:** the tip **continuously pulses/breathes and sparkles**; the beam does
+  NOT go static. The asset's port glows in sync (shared pulse). Ethereal, "alive."
+- **Between checkpoints (mid-scroll, not yet arrived):** the tip pauses + sparkles; whole line stays
+  animated/luminous rather than freezing.
+This is a shader + particles + targeted-bloom job (build task, not an import).
+
+## ASSET SOURCING GUIDE (Saugat shops while points reset)
+Drop everything into `_asset-inbox/<subfolder>/` (see its README). Prefer CC0, CC-BY ok.
+Formats: glb/gltf preferred; fbx/obj/blend fine (all route through Blender → Draco GLB export).
+
+Top sources (cohesive low-poly, free):
+- **Kenney.nl** (kenney.nl/assets) — CC0. City Kit (Commercial/Suburban), Nature Kit. Best cohesion.
+- **Quaternius** (quaternius.com) — CC0. Ultimate Modular buildings, Sci-Fi, Nature, people.
+- **Poly Pizza** (poly.pizza) — one-off low-poly props, mostly CC0/CC-BY.
+- **Sketchfab** (sketchfab.com) — filter Downloadable + CC0/CC-BY. Great for a specific "server/HQ".
+- **Poly Haven** (polyhaven.com) — CC0 HDRIs (for lighting) + some models.
+
+Vision per asset (search terms):
+- server/    → "low poly data center", "sci-fi HQ building", "low poly tech campus" (monolith w/ core)
+- kiosks/    → "low poly modular buildings", "low poly city kit", "low poly pods/pavilion"
+- buildings/ → "low poly city pack", "low poly buildings" (world filler at distance)
+- people/    → "low poly people/characters" (optional upgrade)
+- props/     → "low poly trees", "low poly plants" (ambient)
+- document/  → "low poly document/paper/certificate" (optional; may model procedurally)
+- logos/     → official brand SVGs: Gmail, Drive, Docs, Sheets, Calendar, Notion (simpleicons.org
+               or each brand's press/brand page). SVG preferred, transparent PNG ok.
+- hdri/      → "studio soft" / "overcast" HDRI, 1–2k (optional, nicer lighting)
+
 ## STILL DEFERRED
 - Real click-to-reveal tooltips on every capability (beyond the two modal moments above).
 - GitHub Pages deploy + final mobile/perf pass.
