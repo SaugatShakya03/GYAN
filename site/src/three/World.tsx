@@ -19,15 +19,15 @@ import { NODES } from './map'
 export default function World() {
   return (
     <group>
-      {/* light */}
-      <hemisphereLight args={['#ffffff', '#d9e6f2', 0.95]} />
-      <directionalLight position={[60, 90, 30]} intensity={0.75} />
+      {/* light — bright and airy, VECTR-style: white tops, soft blue-gray sides */}
+      <hemisphereLight args={['#ffffff', '#c9dbe9', 0.9]} />
+      <directionalLight position={[60, 90, 30]} intensity={0.6} />
       <ambientLight intensity={0.22} />
 
-      {/* ground */}
+      {/* ground — near-white ice blue like VECTR's stage */}
       <mesh position={[-62, -0.02, 5]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[520, 340]} />
-        <meshStandardMaterial color="#d6e5ef" roughness={1} />
+        <meshStandardMaterial color="#e9f2f8" roughness={1} />
       </mesh>
       <DotFloor />
 

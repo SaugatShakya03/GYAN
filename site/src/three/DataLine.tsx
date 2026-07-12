@@ -167,6 +167,7 @@ export default function DataLine() {
     const pos = curve.getPointAt(ct)
     scrollState.head.x = pos.x
     scrollState.head.z = pos.z
+    scrollState.lineT = t
     if (head.current) {
       head.current.position.copy(pos)
       const running = t > 0.004 && t < 0.997

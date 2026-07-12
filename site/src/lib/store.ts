@@ -45,6 +45,8 @@ export const scrollState = {
   fracs: [] as { id: SectionId; start: number }[],
   /** data-line head position (world xz) — written by DataLine, read by DotFloor */
   head: { x: 4, z: 3 },
+  /** data-line draw progress 0..1 — written by DataLine, read by CameraRig */
+  lineT: 0,
   /** camera focus (world xz) — written by CameraRig, read by DotFloor */
   focus: { x: 2, z: 2 },
 }

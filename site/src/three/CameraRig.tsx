@@ -39,6 +39,27 @@ export default function CameraRig() {
       tz = THREE.MathUtils.lerp(a.target[2], b.target[2], t)
       zoom = THREE.MathUtils.lerp(a.zoom, b.zoom, t)
       az = THREE.MathUtils.lerp(a.az, b.az, t)
+
+      // Beam-follow: while the gold line is actively drawing, the camera
+      // rides its head between nodes, then hands back to the node key so
+      // the data movement is always on screen (the VECTR follow feel).
+      const lt = scrollState.lineT
+      if (lt > 0.015 && lt < 0.985) {
+        const raw = span.t
+        const w =
+          Math.sin(
+            Math.PI * Math.min(1, Math.max(0, (raw - 0.12) / 0.76)),
+          ) * 0.85
+        if (w > 0.001) {
+          // head offset keeps the beam right-of-center, clear of the left card
+          const hx = scrollState.head.x - 2.4
+          const hz = scrollState.head.z + 2.4
+          tx = THREE.MathUtils.lerp(tx, hx, w)
+          tz = THREE.MathUtils.lerp(tz, hz, w)
+          // tighten while traveling so the movement reads clearly
+          zoom = THREE.MathUtils.lerp(zoom, Math.max(zoom, 33), w * 0.7)
+        }
+      }
     }
 
     // responsive zoom: keep world width sensible on smaller screens

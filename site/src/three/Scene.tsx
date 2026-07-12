@@ -64,7 +64,7 @@ export default function Scene() {
         }}
         frameloop={reduced ? 'demand' : 'always'}
       >
-        <color attach="background" args={['#d0e1eb']} />
+        <color attach="background" args={['#dcebf4']} />
         <World />
         <CameraRig />
         {!reduced && !coarse && <Effects />}

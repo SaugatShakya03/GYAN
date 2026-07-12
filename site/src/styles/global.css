@@ -64,10 +64,11 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* white haze at the edges, like VECTR — lifts the frame instead of darkening it */
   background: radial-gradient(
-    130% 130% at 50% 42%,
-    rgba(208, 225, 235, 0) 58%,
-    var(--bg) 96%
+    135% 135% at 50% 42%,
+    rgba(238, 246, 251, 0) 60%,
+    rgba(238, 246, 251, 0.85) 97%
   );
 }
 #whiteout {

@@ -1,7 +1,8 @@
-// Procedural low-poly world pieces. No downloaded models — everything is primitives.
-import { useMemo, useRef } from 'react'
+// Low-poly world pieces: primitives plus our own Blender-modeled GLB assets.
+import { Suspense, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
+import { useGLTF } from '@react-three/drei'
 import { localOf, scrollState } from '../lib/store'
 import { FORK_POINTS, NODES } from './map'
 
@@ -32,8 +33,8 @@ function getBlobTexture() {
   c.width = c.height = 256
   const g = c.getContext('2d')!
   const grad = g.createRadialGradient(128, 128, 10, 128, 128, 128)
-  grad.addColorStop(0, 'rgba(30, 55, 88, 0.16)')
-  grad.addColorStop(0.55, 'rgba(30, 55, 88, 0.07)')
+  grad.addColorStop(0, 'rgba(30, 55, 88, 0.09)')
+  grad.addColorStop(0.55, 'rgba(30, 55, 88, 0.04)')
   grad.addColorStop(1, 'rgba(30, 55, 88, 0)')
   g.fillStyle = grad
   g.fillRect(0, 0, 256, 256)
@@ -212,28 +213,28 @@ export function People({
   )
 }
 
-/* ---------- Meridian Health campus ---------- */
+/* ---------- Meridian Health campus (Blender-modeled hospital GLB) ---------- */
+const HOSPITAL_URL = `${import.meta.env.BASE_URL}models/hospital.glb`
+
+function HospitalModel() {
+  const { scene } = useGLTF(HOSPITAL_URL)
+  return (
+    <primitive
+      object={scene}
+      scale={0.85}
+      rotation={[0, Math.PI * 0.92, 0]}
+    />
+  )
+}
+useGLTF.preload(HOSPITAL_URL)
+
 export function MeridianCampus() {
   const { x, z } = NODES.meridian
   return (
     <group position={[x, 0, z]}>
-      {/* main hospital — cross plan */}
-      <mesh position={[0, 1.5, 0]} material={WHITE}>
-        <boxGeometry args={[9.5, 3, 3.4]} />
-      </mesh>
-      <mesh position={[0, 1.5, 0]} material={WHITE}>
-        <boxGeometry args={[3.4, 3, 9.5]} />
-      </mesh>
-      <mesh position={[0, 3.9, 0]} material={WHITE}>
-        <boxGeometry args={[3.2, 1.9, 3.2]} />
-      </mesh>
-      {/* beacon */}
-      <mesh position={[0, 5.3, 0]} material={CORAL}>
-        <boxGeometry args={[0.55, 0.55, 0.55]} />
-      </mesh>
-      {/* wings */}
-      <Building x={-6.4} z={5.4} w={2.6} h={4.4} d={2.6} tiers={2} />
-      <Building x={6.2} z={-4.6} w={2.4} h={3.6} d={2.4} tiers={1} />
+      <Suspense fallback={null}>
+        <HospitalModel />
+      </Suspense>
       {/* data-source kiosks around campus (Drive / Gmail / Notion / DB) */}
       {(
         [
