@@ -4,18 +4,14 @@ import { Canvas, advance, useFrame } from '@react-three/fiber'
 import { EffectComposer, Bloom } from '@react-three/postprocessing'
 import World from './World'
 import CameraRig from './CameraRig'
-import { localOf, scrollState } from '../lib/store'
+import { journeyAt, scrollState } from '../lib/store'
 
-/** bloom peaks on the prove + split beats */
+/** bloom breathes up whenever the beam is parked at a checkpoint */
 function targetBloom(p: number): number {
-  const prove = localOf('prove', p)
-  const split = localOf('split', p)
-  const peak =
-    Math.max(
-      prove > 0 && prove < 1 ? Math.sin(prove * Math.PI) : 0,
-      split > 0 && split < 1 ? Math.sin(split * Math.PI) : 0,
-    ) || 0
-  return 0.22 + peak * 0.75
+  const j = journeyAt(p)
+  if (j.active >= 0 && j.travel < 0.1) return 0.85
+  if (j.travel > 0.1) return 0.5
+  return 0.3
 }
 
 function Effects() {

@@ -1,58 +1,80 @@
-// World map — single source of truth for node positions, the data-line path,
-// and camera keyframes. All positions in world units on the ground plane (xz).
+// World map — single source of truth for node positions, the beam path,
+// port docks and camera keyframes. All positions on the ground plane (xz).
 //
-// Camera targets are offset screen-LEFT of each focal model so the model reads
-// on the RIGHT half of the screen while the text card sits LEFT (VECTR layout).
-// screen-right in world space at the 45° base azimuth ≈ (+0.7, 0, -0.7).
+// Layout doubles the old spread (0 → -210) so the beam visibly TRAVELS between
+// checkpoints. Path language = Option C: flowing arcs on the open road,
+// straight geometric docking segments right at each port.
 
 import type { SectionId } from '../lib/store'
 
 export const NODES = {
   hero: { x: 0, z: 0 },
-  meridian: { x: -26, z: 14 },
-  ask: { x: -46, z: -4 },
-  retrieve: { x: -66, z: 12 },
-  prove: { x: -88, z: -2 },
-  split: { x: -108, z: 12 },
-  fork: { x: -130, z: -2 },
+  cp1: { x: -44, z: 18 }, // Meridian hospital
+  claude: { x: -70, z: -2 }, // Claude glyph waypoint (no building)
+  cp2: { x: -96, z: 16 }, // the Gyan server
+  cp3: { x: -134, z: -4 }, // citation ring
+  cp4: { x: -172, z: 14 }, // integrations fork
+  cp5: { x: -206, z: -2 }, // response with provenance
 } as const
 
-/** main data-line waypoints (y added when the curve is built).
- *  Points near nodes skirt their camera-facing (+x,+z) side so the beam
- *  never travels over a focal building. */
-export const LINE_POINTS: [number, number][] = [
-  [4, 3],
-  [-3, 6.5],
-  [-11, 3],
-  [-18, 8],
-  [-23, 16],
-  [-29, 18],
-  [-35, 10],
-  [-40, 1],
-  [-44.5, -1.2],
-  [-52, -4.5],
-  [-58, 1],
-  [-62.5, 9],
-  [-63.5, 14.5],
-  [-69.5, 15.8],
-  [-77, 9],
-  [-83, 1.5],
-  [-85.8, 0.4],
-  [-94, -0.5],
-  [-100, 5],
-  [-104.5, 12],
-  [-106.5, 13.8],
-  [-114, 10],
-  [-121, 3],
-  [-130, -1.4],
+/** where the beam DOCKS at each checkpoint (edge of the asset, not its center) */
+export const PORTS: [number, number][] = [
+  [-40.5, 14.5], // cp1 hospital forecourt
+  [-92.5, 12.5], // cp2 server entry
+  [-134, -4], // cp3 ring center
+  [-172, 14], // cp4 fork hub
+  [-206, -2], // cp5 handoff pedestal
 ]
 
-/** fork endpoints (§8) — kiosks arranged in an arc around the fork hub */
+/** center path: arcs between ports, straight collinear runs at each dock.
+ *  (CatmullRom smooths the arcs; duplicated-direction points keep docks straight.) */
+export const LINE_POINTS: [number, number][] = [
+  // ignition at the hero city
+  [4, 2],
+  [0, 2.2],
+  [-8, 3],
+  // sweep to cp1, dock heading west along z=14.5
+  [-20, 3.5],
+  [-29, 8],
+  [-34, 14.5],
+  [-40.5, 14.5],
+  // exit cp1, arc down through the Claude waypoint
+  [-47, 14.5],
+  [-53, 12.5],
+  [-61, 5],
+  [-70, -2],
+  // arc back up to cp2, dock west along z=12.5
+  [-79, 2.5],
+  [-86, 12.5],
+  [-92.5, 12.5],
+  // exit cp2, arc down to cp3, straight east-west dock into the ring
+  [-99.5, 12.5],
+  [-105, 10.5],
+  [-113, 3],
+  [-121, -3.5],
+  [-127, -4],
+  [-134, -4],
+  // exit ring, arc up to cp4, dock along z=14
+  [-141, -4],
+  [-147, -2.5],
+  [-156, 5],
+  [-164, 13.6],
+  [-166.5, 14],
+  [-172, 14],
+  // exit cp4, final arc down to cp5, straight dock
+  [-179, 14],
+  [-184, 11.5],
+  [-192, 4],
+  [-198, -1.8],
+  [-206, -2],
+]
+
+/** fork endpoints (integration kiosks) around the cp4 hub */
 export const FORK_POINTS: [number, number][] = (() => {
-  const { x, z } = NODES.fork
-  const angles = [-1.95, -1.4, -0.85, -0.3, 0.3, 0.85, 1.4, 1.95]
+  const { x, z } = NODES.cp4
+  const angles = [-1.9, -1.15, -0.42, 0.42, 1.15, 1.9]
   return angles.map((a, i) => {
-    const r = i % 2 === 0 ? 10.5 : 13.5
+    const r = i % 2 === 0 ? 11 : 14
     return [x - Math.cos(a) * r, z + Math.sin(a) * r] as [number, number]
   })
 })()
@@ -60,22 +82,23 @@ export const FORK_POINTS: [number, number][] = (() => {
 export interface CamKey {
   target: [number, number, number]
   zoom: number
-  /** azimuth delta from the 45° base, radians */
   az: number
 }
 
 const D = (deg: number) => (deg * Math.PI) / 180
 
+// Zooms are ~30% wider than v2 so assets breathe and the beam has road to run.
+// Targets sit screen-left of each asset so the model reads right-of-center
+// (cards live on the left).
 export const CAM_KEYS: Record<SectionId, CamKey> = {
-  hero: { target: [3, 0, 2], zoom: 28, az: D(0) },
-  stakes: { target: [-8, 0, 5], zoom: 26, az: D(7) },
-  meridian: { target: [-30.2, 0, 18.2], zoom: 36, az: D(15) },
-  ask: { target: [-49.5, 0, -0.5], zoom: 46, az: D(-10) },
-  retrieve: { target: [-70.2, 0, 16.2], zoom: 42, az: D(16) },
-  prove: { target: [-91.8, 0, 1.8], zoom: 45, az: D(-14) },
-  split: { target: [-112.2, 0, 16.2], zoom: 36, az: D(10) },
-  evidence: { target: [-118, 0, 4], zoom: 27, az: D(-2) },
-  agentic: { target: [-135.6, 0, 3.6], zoom: 21, az: D(-16) },
-  outro: { target: [-64, 0, 4], zoom: 11, az: D(6) },
-  about: { target: [-64, 0, 4], zoom: 11, az: D(6) },
+  hero: { target: [3, 0, 2], zoom: 22, az: D(0) },
+  stakes: { target: [-16, 0, 6], zoom: 19, az: D(6) },
+  cp1: { target: [-49, 0, 23], zoom: 26, az: D(14) },
+  cp2: { target: [-101, 0, 21], zoom: 26, az: D(-12) },
+  cp3: { target: [-139, 0, 1], zoom: 27, az: D(12) },
+  cp4: { target: [-177, 0, 19], zoom: 23, az: D(-14) },
+  cp5: { target: [-211, 0, 3], zoom: 26, az: D(8) },
+  caps: { target: [-206, 0, 3], zoom: 18, az: D(0) },
+  outro: { target: [-100, 0, 6], zoom: 7.5, az: D(4) },
+  about: { target: [-100, 0, 6], zoom: 7.5, az: D(4) },
 }

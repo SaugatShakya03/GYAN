@@ -1,9 +1,10 @@
-// Low-poly world pieces: primitives plus our own Blender-modeled GLB assets.
+// Low-poly world pieces: primitives + our Blender hospital GLB.
+// (Kenney kit assets join in Phase D via KitModel.)
 import { Suspense, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
-import { localOf, scrollState } from '../lib/store'
+import { journeyAt, scrollState } from '../lib/store'
 import { FORK_POINTS, NODES } from './map'
 
 /* ---------- shared materials ---------- */
@@ -17,6 +18,12 @@ const CORAL = new THREE.MeshStandardMaterial({
   emissiveIntensity: 1.4,
   roughness: 0.5,
 })
+const COB_ROOF = new THREE.MeshStandardMaterial({
+  color: '#4a6fe8',
+  emissive: '#2f5bff',
+  emissiveIntensity: 0.22,
+  roughness: 0.6,
+})
 const COBALT_GLOW = () =>
   new THREE.MeshStandardMaterial({
     color: '#2f5bff',
@@ -24,8 +31,15 @@ const COBALT_GLOW = () =>
     emissiveIntensity: 1.8,
     roughness: 0.4,
   })
+const GOLD_GLOW = () =>
+  new THREE.MeshStandardMaterial({
+    color: '#f0b243',
+    emissive: '#e8a020',
+    emissiveIntensity: 2.0,
+    roughness: 0.4,
+  })
 
-/* ---------- soft shadow blob (baked radial gradient) ---------- */
+/* ---------- soft shadow blob ---------- */
 let blobTex: THREE.CanvasTexture | null = null
 function getBlobTexture() {
   if (blobTex) return blobTex
@@ -42,15 +56,7 @@ function getBlobTexture() {
   return blobTex
 }
 
-export function ShadowBlob({
-  x,
-  z,
-  r = 12,
-}: {
-  x: number
-  z: number
-  r?: number
-}) {
+export function ShadowBlob({ x, z, r = 12 }: { x: number; z: number; r?: number }) {
   const tex = useMemo(getBlobTexture, [])
   return (
     <mesh position={[x, 0.012, z]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -99,7 +105,6 @@ export function Building({
           <boxGeometry args={[b.w, b.h, b.d]} />
         </mesh>
       ))}
-      {/* rooftop unit */}
       <mesh position={[w * 0.14, h + 0.22, -d * 0.1]} material={STEEL}>
         <boxGeometry args={[w * 0.3, 0.44, d * 0.3]} />
       </mesh>
@@ -135,15 +140,15 @@ export function ContainerYard({
   )
 }
 
-/* ---------- ambient light-motes (original atmosphere, replaces windmills) ---------- */
-export function Motes({ count = 70 }: { count?: number }) {
+/* ---------- ambient light-motes ---------- */
+export function Motes({ count = 90 }: { count?: number }) {
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry()
     const pos = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = -150 + Math.random() * 180
+      pos[i * 3] = -228 + Math.random() * 260
       pos[i * 3 + 1] = 1 + Math.random() * 6.5
-      pos[i * 3 + 2] = -20 + Math.random() * 48
+      pos[i * 3 + 2] = -22 + Math.random() * 52
     }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
     return g
@@ -181,12 +186,8 @@ export function Motes({ count = 70 }: { count?: number }) {
   return <points ref={pts} geometry={geo} material={mat} />
 }
 
-/* ---------- little people (ambient life) ---------- */
-export function People({
-  spots,
-}: {
-  spots: [number, number][]
-}) {
+/* ---------- little people ---------- */
+export function People({ spots }: { spots: [number, number][] }) {
   const refs = useRef<(THREE.Mesh | null)[]>([])
   useFrame((s) => {
     if (scrollState.reduced) return
@@ -213,29 +214,24 @@ export function People({
   )
 }
 
-/* ---------- Meridian Health campus (Blender-modeled hospital GLB) ---------- */
+/* ---------- cp1: Meridian Health (Blender hospital GLB) ---------- */
 const HOSPITAL_URL = `${import.meta.env.BASE_URL}models/hospital.glb`
 
 function HospitalModel() {
   const { scene } = useGLTF(HOSPITAL_URL)
   return (
-    <primitive
-      object={scene}
-      scale={0.85}
-      rotation={[0, Math.PI * 0.92, 0]}
-    />
+    <primitive object={scene} scale={0.85} rotation={[0, Math.PI * 0.92, 0]} />
   )
 }
 useGLTF.preload(HOSPITAL_URL)
 
 export function MeridianCampus() {
-  const { x, z } = NODES.meridian
+  const { x, z } = NODES.cp1
   return (
     <group position={[x, 0, z]}>
       <Suspense fallback={null}>
         <HospitalModel />
       </Suspense>
-      {/* data-source kiosks around campus (Drive / Gmail / Notion / DB) */}
       {(
         [
           [-7.5, -4.5],
@@ -253,7 +249,6 @@ export function MeridianCampus() {
           </mesh>
         </group>
       ))}
-      {/* DB cylinder */}
       <group position={[-1.5, 0, -7.8]}>
         <mesh position={[0, 0.6, 0]} material={STEEL}>
           <cylinderGeometry args={[1, 1, 1.2, 18]} />
@@ -265,52 +260,76 @@ export function MeridianCampus() {
     </group>
   )
 }
-const COB_ROOF = new THREE.MeshStandardMaterial({
-  color: '#4a6fe8',
-  emissive: '#2f5bff',
-  emissiveIntensity: 0.22,
-  roughness: 0.6,
-})
 
-/* ---------- CDO HQ (the Ask) ---------- */
-export function AskHQ() {
-  const { x, z } = NODES.ask
-  const beacon = useRef<THREE.Mesh>(null)
+/* ---------- Claude glyph waypoint (cp1 → cp2, no building) ---------- */
+export function ClaudeGlyph() {
+  const { x, z } = NODES.claude
+  const gem = useRef<THREE.Mesh>(null)
+  const ring = useRef<THREE.Mesh>(null)
+  const mat = useMemo(GOLD_GLOW, [])
+  const ringMat = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: '#ffca55',
+        transparent: true,
+        opacity: 0.3,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    [],
+  )
   useFrame((s) => {
-    if (!beacon.current) return
-    const lp = localOf('ask', scrollState.p)
-    const pulse = scrollState.reduced
-      ? 1
-      : 1 + Math.sin(s.clock.elapsedTime * 3) * 0.18
-    beacon.current.scale.setScalar(lp > 0.05 && lp < 0.98 ? pulse : 0.9)
+    const t = s.clock.elapsedTime
+    // flare as the beam passes through the waypoint
+    const dh = Math.hypot(scrollState.head.x - x, scrollState.head.z - z)
+    const near = Math.max(0, 1 - dh / 10)
+    mat.emissiveIntensity = 1.2 + near * 2.2
+    if (gem.current && !scrollState.reduced) {
+      gem.current.rotation.y = t * 0.8
+      gem.current.position.y = 2.6 + Math.sin(t * 1.8) * 0.12
+    }
+    if (ring.current) {
+      const pulse = 1 + 0.15 * Math.sin(t * 2.2)
+      ring.current.scale.setScalar(pulse + near * 0.6)
+      ringMat.opacity = 0.2 + near * 0.4
+    }
   })
   return (
     <group position={[x, 0, z]}>
-      <Building x={0} z={0} w={3.6} h={9} d={3.6} tiers={3} />
-      <Building x={4.6} z={2.6} w={2.2} h={3.6} d={2.2} tiers={1} />
-      <mesh ref={beacon} position={[0, 10, 0]} material={CORAL}>
-        <sphereGeometry args={[0.42, 14, 14]} />
+      <mesh position={[0, 1.1, 0]} material={STEEL}>
+        <cylinderGeometry args={[0.14, 0.22, 2.2, 10]} />
+      </mesh>
+      <mesh ref={gem} position={[0, 2.6, 0]} material={mat}>
+        <octahedronGeometry args={[0.55, 0]} />
+      </mesh>
+      <mesh
+        ref={ring}
+        position={[0, 0.08, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        material={ringMat}
+      >
+        <ringGeometry args={[1.6, 1.85, 40]} />
       </mesh>
     </group>
   )
 }
 
-/* ---------- Ananda Gyan MCP server ---------- */
+/* ---------- cp2: the Gyan server ---------- */
 export function AnandaGyanServer() {
-  const { x, z } = NODES.retrieve
+  const { x, z } = NODES.cp2
   const core = useRef<THREE.Mesh>(null)
   const gem = useRef<THREE.Mesh>(null)
   const coreMat = useMemo(COBALT_GLOW, [])
   useFrame((s) => {
     const t = s.clock.elapsedTime
-    const lp = localOf('retrieve', scrollState.p)
-    const active = lp > 0.05
+    const j = journeyAt(scrollState.p)
+    const active = j.active === 1
     if (core.current && !scrollState.reduced) {
       core.current.scale.setScalar(1 + Math.sin(t * 2.4) * 0.09)
     }
     coreMat.emissiveIntensity = THREE.MathUtils.lerp(
       coreMat.emissiveIntensity,
-      active ? 2.6 : 1.1,
+      active ? 2.8 : 1.1,
       0.06,
     )
     if (gem.current && !scrollState.reduced) {
@@ -320,7 +339,6 @@ export function AnandaGyanServer() {
   })
   return (
     <group position={[x, 0, z]}>
-      {/* twin pillars with glowing core between */}
       <mesh position={[-1.55, 3.6, 0]} material={WHITE}>
         <boxGeometry args={[2.1, 7.2, 2.6]} />
       </mesh>
@@ -336,7 +354,6 @@ export function AnandaGyanServer() {
       <mesh ref={gem} position={[0, 8.9, 0]} material={coreMat}>
         <octahedronGeometry args={[0.6, 0]} />
       </mesh>
-      {/* ChromaDB rack rows */}
       {[-1, 1].map((side) => (
         <group key={side} position={[0, 0, side * 5.2]}>
           {Array.from({ length: 6 }).map((_, i) => (
@@ -354,35 +371,43 @@ export function AnandaGyanServer() {
   )
 }
 
-/* ---------- six-step protocol ring ---------- */
+/* ---------- cp3: citation ring (six towers sync while parked) ---------- */
 export function ProtocolRing() {
-  const { x, z } = NODES.prove
-  const mats = useMemo(
-    () => Array.from({ length: 6 }, COBALT_GLOW),
-    [],
-  )
+  const { x, z } = NODES.cp3
+  const mats = useMemo(() => Array.from({ length: 6 }, COBALT_GLOW), [])
+  const centerMat = useMemo(GOLD_GLOW, [])
   const sheet = useRef<THREE.Mesh>(null)
   useFrame((s) => {
-    const lp = localOf('prove', scrollState.p)
+    const t = s.clock.elapsedTime
+    const j = journeyAt(scrollState.p)
+    const parked = j.active === 2 && j.travel < 0.05
     mats.forEach((m, i) => {
-      const on = lp * 7.2 > i + 0.6
+      // rotating sync pulse while the beam is parked in the ring
+      const wave = parked
+        ? 0.5 + 0.5 * Math.sin(t * 2.4 - (i / 6) * Math.PI * 2)
+        : 0
       m.emissiveIntensity = THREE.MathUtils.lerp(
         m.emissiveIntensity,
-        on ? 2.5 : 0.18,
-        0.08,
+        0.2 + wave * 2.6,
+        0.12,
       )
     })
+    centerMat.emissiveIntensity = THREE.MathUtils.lerp(
+      centerMat.emissiveIntensity,
+      parked ? 2.6 + Math.sin(t * 2.4) * 0.8 : 0.8,
+      0.08,
+    )
     if (sheet.current && !scrollState.reduced) {
-      sheet.current.position.y = 3.2 + Math.sin(s.clock.elapsedTime * 1.3) * 0.14
-      sheet.current.rotation.y = s.clock.elapsedTime * 0.35
+      sheet.current.position.y = 3.2 + Math.sin(t * 1.3) * 0.14
+      sheet.current.rotation.y = t * 0.35
     }
   })
   return (
     <group position={[x, 0, z]}>
       {Array.from({ length: 6 }).map((_, i) => {
         const a = (i / 6) * Math.PI * 2
-        const px = Math.cos(a) * 6.4
-        const pz = Math.sin(a) * 6.4
+        const px = Math.cos(a) * 7
+        const pz = Math.sin(a) * 7
         return (
           <group key={i} position={[px, 0, pz]} rotation={[0, -a, 0]}>
             <mesh position={[0, 1.25, 0]} material={WHITE}>
@@ -394,99 +419,96 @@ export function ProtocolRing() {
           </group>
         )
       })}
-      {/* center pedestal + floating report */}
       <mesh position={[0, 0.5, 0]} material={STEEL}>
         <cylinderGeometry args={[1.5, 1.7, 1, 24]} />
       </mesh>
-      <mesh ref={sheet} position={[0, 3.2, 0]} material={WHITE}>
+      <mesh ref={sheet} position={[0, 3.2, 0]} material={centerMat}>
         <boxGeometry args={[1.5, 2.1, 0.08]} />
       </mesh>
     </group>
   )
 }
 
-/* ---------- split platforms: baseline vs gyan ---------- */
-export function SplitPlatforms() {
-  const { x, z } = NODES.split
-  const orderMat = useMemo(COBALT_GLOW, [])
-  useFrame(() => {
-    const lp = localOf('split', scrollState.p)
-    orderMat.emissiveIntensity = THREE.MathUtils.lerp(
-      orderMat.emissiveIntensity,
-      lp > 0.12 ? 2.2 : 0.5,
-      0.07,
-    )
-  })
-  const chaos = useMemo(
-    () =>
-      Array.from({ length: 6 }, (_, i) => ({
-        p: [
-          -5.2 + Math.sin(i * 12.9) * 2.4,
-          0.55 + (i % 2) * 0.25,
-          Math.cos(i * 7.3) * 2.2,
-        ] as [number, number, number],
-        r: [Math.sin(i * 3.1) * 0.5, i * 1.2, Math.cos(i * 2.2) * 0.45] as [
-          number,
-          number,
-          number,
-        ],
-      })),
-    [],
-  )
-  return (
-    <group position={[x, 0, z]}>
-      {/* baseline pad — disorder */}
-      <mesh position={[-5.2, 0.22, 0]} material={STEEL}>
-        <cylinderGeometry args={[4.4, 4.6, 0.44, 36]} />
-      </mesh>
-      {chaos.map((c, i) => (
-        <mesh key={i} position={c.p} rotation={c.r} material={PALE}>
-          <boxGeometry args={[0.9, 0.9, 0.9]} />
-        </mesh>
-      ))}
-      {/* gyan pad — order */}
-      <mesh position={[5.2, 0.22, 0]} material={WHITE}>
-        <cylinderGeometry args={[4.4, 4.6, 0.44, 36]} />
-      </mesh>
-      {Array.from({ length: 9 }).map((_, i) => (
-        <mesh
-          key={i}
-          position={[5.2 + ((i % 3) - 1) * 1.5, 0.9, (Math.floor(i / 3) - 1) * 1.5]}
-          material={orderMat}
-        >
-          <boxGeometry args={[0.8, 0.8, 0.8]} />
-        </mesh>
-      ))}
-    </group>
-  )
-}
-
-/* ---------- fork field (§8 agentic reach) ---------- */
+/* ---------- cp4: integrations fork ---------- */
 export function ForkField() {
-  const { x, z } = NODES.fork
+  const { x, z } = NODES.cp4
   return (
     <group>
-      {/* hub */}
       <group position={[x, 0, z]}>
         <Building x={0} z={0} w={2.6} h={5.2} d={2.6} tiers={2} />
         <mesh position={[0, 5.9, 0]} material={CORAL}>
           <octahedronGeometry args={[0.5, 0]} />
         </mesh>
       </group>
-      {/* service kiosks */}
       {FORK_POINTS.map(([kx, kz], i) => (
         <group key={i} position={[kx, 0, kz]}>
           <mesh position={[0, 1.1, 0]} material={WHITE}>
             <boxGeometry args={[2.0, 2.2, 2.0]} />
           </mesh>
-          <mesh
-            position={[0, 2.36, 0]}
-            material={i % 2 === 0 ? COB_ROOF : CORAL}
-          >
+          <mesh position={[0, 2.36, 0]} material={i % 2 === 0 ? COB_ROOF : CORAL}>
             <boxGeometry args={[1.4, 0.3, 1.4]} />
           </mesh>
         </group>
       ))}
+    </group>
+  )
+}
+
+/* ---------- cp5: response with provenance (handoff) ---------- */
+export function HandoffPedestal() {
+  const { x, z } = NODES.cp5
+  const doc = useRef<THREE.Mesh>(null)
+  const docMat = useMemo(GOLD_GLOW, [])
+  const haloMat = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: '#ffd27a',
+        transparent: true,
+        opacity: 0.0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    [],
+  )
+  useFrame((s) => {
+    const t = s.clock.elapsedTime
+    const j = journeyAt(scrollState.p)
+    const parked = j.active === 4
+    docMat.emissiveIntensity = THREE.MathUtils.lerp(
+      docMat.emissiveIntensity,
+      parked ? 2.8 + Math.sin(t * 2.2) * 0.7 : 0.7,
+      0.08,
+    )
+    haloMat.opacity = THREE.MathUtils.lerp(
+      haloMat.opacity,
+      parked ? 0.28 + 0.12 * Math.sin(t * 2.2) : 0,
+      0.08,
+    )
+    if (doc.current && !scrollState.reduced) {
+      doc.current.position.y = 3.4 + Math.sin(t * 1.4) * 0.2
+      doc.current.rotation.y = t * 0.4
+    }
+  })
+  return (
+    <group position={[x, 0, z]}>
+      {/* stepped pedestal */}
+      <mesh position={[0, 0.4, 0]} material={WHITE}>
+        <cylinderGeometry args={[3.4, 3.7, 0.8, 32]} />
+      </mesh>
+      <mesh position={[0, 1.0, 0]} material={STEEL}>
+        <cylinderGeometry args={[2.2, 2.5, 0.5, 28]} />
+      </mesh>
+      {/* the report */}
+      <mesh ref={doc} position={[0, 3.4, 0]} material={docMat}>
+        <boxGeometry args={[1.8, 2.5, 0.1]} />
+      </mesh>
+      <mesh position={[0, 3.4, 0]} material={haloMat}>
+        <sphereGeometry args={[3.1, 20, 20]} />
+      </mesh>
+      {/* receiving official */}
+      <mesh position={[4.2, 0.46, 1.5]} material={FIG}>
+        <capsuleGeometry args={[0.16, 0.4, 4, 10]} />
+      </mesh>
     </group>
   )
 }

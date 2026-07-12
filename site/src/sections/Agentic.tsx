@@ -30,7 +30,8 @@ const GROUPS: { name: string; sub: string; caps: Cap[] }[] = [
     sub: 'From insight to finished artifact, without leaving the loop.',
     caps: [
       ['Notion dashboards + version reports', 'live'],
-      ['Gmail, read + send', 'live'],
+      ['Gmail, read + draft', 'live'],
+      ['Google Calendar, create events', 'live'],
       ['Drive / Docs, create + upload', 'live'],
       ['Branded slide decks from templates', 'live'],
       ['Sheets, update + pull', 'live'],
@@ -44,10 +45,10 @@ const GROUPS: { name: string; sub: string; caps: Cap[] }[] = [
     sub: 'An architecture that grows without rewrites.',
     caps: [
       ['New connectors with zero core-code change', 'live'],
+      ['Human approval on every send, confirm, and RSVP', 'live'],
       ['Multi-agent workflows', 'road'],
       ['Specialized sub-agents', 'road'],
       ['Scheduled + auditing agents', 'road'],
-      ['Human-in-the-loop approval gates', 'road'],
     ],
   },
   {
@@ -66,18 +67,17 @@ export default function Agentic() {
   const introRef = useReveal<HTMLDivElement>()
   const gridRef = useReveal<HTMLDivElement>('top 78%')
   return (
-    <section id="agentic" data-node="agentic">
+    <section id="caps" data-node="caps">
       <div className="agentic-intro" ref={introRef}>
         <div className="card">
           <span className="kicker" data-r>
-            Beyond answers
+            The full capability map
           </span>
-          <h2 data-r>From answers to action.</h2>
+          <h2 data-r>Everything it does, tagged honestly.</h2>
           <p className="lede" data-r>
-            The same system that proves an answer can act on it. It writes
-            the report in Notion, sends the email, builds the branded deck,
-            and updates the sheet. One governed hub from question to
-            artifact.
+            Gyan drafts, creates, and files on its own. A person still sends,
+            confirms, and approves. Every capability below is marked for what
+            it is today: live, or on the roadmap.
           </p>
           <div className="legend" data-r>
             <span className="live">

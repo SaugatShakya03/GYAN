@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { measureSections, scrollState } from './store'
+import { journey, journeyAt, measureSections, scrollState } from './store'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -54,6 +54,8 @@ export function useScrollEngine() {
     measureSections()
     // debug handles for tooling / inspection
     ;(window as unknown as Record<string, unknown>).__gyan = scrollState
+    ;(window as unknown as Record<string, unknown>).__journey = journey
+    ;(window as unknown as Record<string, unknown>).__journeyAt = journeyAt
     ;(window as unknown as Record<string, unknown>).__gsapTick = () =>
       gsap.ticker.tick()
     ScrollTrigger.addEventListener('refresh', measureSections)

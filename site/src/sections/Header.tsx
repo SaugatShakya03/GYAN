@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { scrollToId } from '../lib/useScroll'
 
 const LINKS: [string, string][] = [
-  ['Story', 'meridian'],
-  ['Evidence', 'evidence'],
-  ['Capabilities', 'agentic'],
+  ['Story', 'cp1'],
+  ['Proof', 'cp3'],
+  ['Capabilities', 'caps'],
   ['About', 'about'],
 ]
 

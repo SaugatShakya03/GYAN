@@ -64,11 +64,11 @@ export default function DotFloor() {
   })
   return (
     <mesh
-      position={[-62, 0.02, 4]}
+      position={[-100, 0.02, 4]}
       rotation={[-Math.PI / 2, 0, 0]}
       material={mat}
     >
-      <planeGeometry args={[460, 280]} />
+      <planeGeometry args={[600, 320]} />
     </mesh>
   )
 }

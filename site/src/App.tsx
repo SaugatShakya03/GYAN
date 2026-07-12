@@ -3,11 +3,8 @@ import { useScrollEngine } from './lib/useScroll'
 import Header from './sections/Header'
 import Hero from './sections/Hero'
 import Stakes from './sections/Stakes'
-import Meridian from './sections/Meridian'
-import { Ask, Retrieve, Prove } from './sections/Nodes'
-import Split from './sections/Split'
-import Evidence from './sections/Evidence'
-import Agentic from './sections/Agentic'
+import Checkpoints from './sections/Checkpoints'
+import Capabilities from './sections/Agentic'
 import Outro from './sections/Outro'
 import About from './sections/About'
 
@@ -26,13 +23,8 @@ export default function App() {
       <main>
         <Hero />
         <Stakes />
-        <Meridian />
-        <Ask />
-        <Retrieve />
-        <Prove />
-        <Split />
-        <Evidence />
-        <Agentic />
+        <Checkpoints />
+        <Capabilities />
         <Outro />
         <About />
       </main>
