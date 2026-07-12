@@ -114,12 +114,26 @@ world-class / award-winning. Verdict: promising start, lots still to do.
 
 ---
 
-## OPEN DECISIONS FOR SAUGAT (before V2 build)
-1. New hero tagline direction (enterprise-clear, keep the "prove" idea).
-2. Ambient replacement for windmills (what atmosphere, if any).
-3. Interactivity scope for V2: is click-to-reveal capabilities + interactive dot-grid in V2, or staged?
-4. How literal should scenes be (a real hospital model, real product logos) vs. stylized-but-labeled.
-5. Saugat may extract deeper VECTR implementation detail via a toolkit to guide fidelity.
+## LOCKED DECISIONS (2026-07-11)
+1. **Hero tagline = Direction A:** headline `Enterprise answers you can prove.`
+   Sub (revealed on scroll only): *AI that retrieves the evidence, cites its sources, and leaves an
+   audit trail.* First screen shows the headline alone.
+2. **Ambient (windmill replacement) = deferred, build in Blender.** Remove windmills in V2. Design a
+   custom, original ambient/atmosphere and any hero props via the Blender MCP (now connected), export
+   GLB, load in R3F. No VECTR-style windmills.
+3. **Interactivity = STAGED.** V2 = copy + literal scenes + camera + palette overhaul. V3 = deep
+   interactivity (click-to-reveal capability buildings, interaction-only dot-grid, tooltips).
+   (Dot-grid should still be calmed WAY down in V2 even before it becomes interactive.)
+4. **Scenes = LITERAL + real logos.** Recognizable hospital for Meridian; real brand logos (Gmail,
+   Drive, Notion, Slack, etc.) on capability buildings. Concreteness sells the CTO.
+5. Voice samples approved in principle (Hero A, Meridian "proof problem" rewrite, Stakes rewrite).
+
+## TOOLING PLAN
+- **Blender MCP** (connected): model original low-poly hospital + ambient props/assets for V2/V3;
+  export GLB → load via drei useGLTF. Removes reliance on primitive "random blocks."
+- **VECTR recon:** capture exact scroll pacing, camera fidelity, fonts, colors, and loaded 3D assets.
+  Options (see chat): (a) in-app browser network/DOM inspection [no setup, best for a WebGL site],
+  (b) Firecrawl MCP or free playground [good for copy/structure, limited for compiled WebGL].
 
 ## STATUS
 - v1.0 committed + tagged in git. V2 work starts on a branch off v1.0.
