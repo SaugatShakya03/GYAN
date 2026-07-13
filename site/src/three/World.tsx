@@ -2,7 +2,7 @@
 import { Suspense } from 'react'
 import DotFloor from './DotFloor'
 import DataLine from './DataLine'
-import { KitModel } from './kit'
+import { KitModel, Road } from './kit'
 import { PAL } from '../lib/palette'
 import {
   AnandaGyanServer,
@@ -54,6 +54,12 @@ export default function World() {
         <KitModel file="c-building-skyscraper-d" x={-5.4} z={-3.6} scale={2.6} rotY={0.9} />
         <KitModel file="c-building-g" x={12} z={-8} scale={2.6} />
         <KitModel file="c-building-h" x={16} z={-4.5} scale={2.4} rotY={0.5} />
+        {/* downtown street grid + traffic */}
+        <Road x1={-10} z1={10.5} x2={20} z2={10.5} w={3} />
+        <Road x1={8.5} z1={-12} x2={8.5} z2={10.5} w={2.6} />
+        <KitModel file="car-sedan" x={2} z={10.5} scale={2} />
+        <KitModel file="car-suv" x={8.5} z={-3} scale={2} rotY={Math.PI / 2} />
+        <KitModel file="car-police" x={14} z={11.8} scale={1.9} rotY={Math.PI} />
       </Suspense>
       <ContainerYard x={13} z={7} />
 

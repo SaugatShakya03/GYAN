@@ -69,14 +69,19 @@ export const LINE_POINTS: [number, number][] = [
   [-206, -2],
 ]
 
-/** fork endpoints (integration kiosks) around the cp4 hub */
+/** integration campus: two ALIGNED rows around the cp4 hub (a compound, not
+ *  a scatter). Row A = Google Workspace (5), row B = partners (4). */
 export const FORK_POINTS: [number, number][] = (() => {
   const { x, z } = NODES.cp4
-  const angles = [-1.9, -1.15, -0.42, 0.42, 1.15, 1.9]
-  return angles.map((a, i) => {
-    const r = i % 2 === 0 ? 11 : 14
-    return [x - Math.cos(a) * r, z + Math.sin(a) * r] as [number, number]
-  })
+  const rowA: [number, number][] = [0, 1, 2, 3, 4].map((i) => [
+    x - 13 + i * 6.5,
+    z - 9,
+  ])
+  const rowB: [number, number][] = [0, 1, 2, 3].map((i) => [
+    x - 9.75 + i * 6.5,
+    z + 9,
+  ])
+  return [...rowA, ...rowB]
 })()
 
 export interface CamKey {

@@ -6,7 +6,7 @@ import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { journeyAt, scrollState } from '../lib/store'
 import { FORK_POINTS, NODES } from './map'
-import { KitModel, LogoBillboard } from './kit'
+import { KitModel, LogoBillboard, Road, TextBadge } from './kit'
 
 /* ---------- shared materials ---------- */
 const WHITE = new THREE.MeshStandardMaterial({ color: '#fbfdff', roughness: 0.92 })
@@ -18,12 +18,6 @@ const CORAL = new THREE.MeshStandardMaterial({
   emissive: '#ff4d3d',
   emissiveIntensity: 1.4,
   roughness: 0.5,
-})
-const COB_ROOF = new THREE.MeshStandardMaterial({
-  color: '#4a6fe8',
-  emissive: '#2f5bff',
-  emissiveIntensity: 0.22,
-  roughness: 0.6,
 })
 const COBALT_GLOW = () =>
   new THREE.MeshStandardMaterial({
@@ -232,32 +226,17 @@ export function MeridianCampus() {
     <group position={[x, 0, z]}>
       <Suspense fallback={null}>
         <HospitalModel />
+        {/* campus street with an ambulance pulling in + parked cars */}
+        <Road x1={-16} z1={-9.5} x2={14} z2={-9.5} w={3} />
+        <Road x1={9.5} z1={-9.5} x2={9.5} z2={8} w={2.4} />
+        <KitModel file="car-ambulance" x={3.5} z={-9.5} scale={2.1} rotY={Math.PI} />
+        <KitModel file="car-sedan" x={-7} z={-11.5} scale={2} rotY={0.06} />
+        <KitModel file="car-suv" x={-11.5} z={-11.5} scale={2} rotY={-0.05} />
+        {/* aligned clinic wing row, one clean street-facing line */}
+        <KitModel file="c-building-b" x={-12} z={7} scale={2.3} rotY={Math.PI} />
+        <KitModel file="c-building-d" x={-6} z={7.6} scale={2.3} rotY={Math.PI} />
+        <KitModel file="ind-building-e" x={13} z={2} scale={2.3} rotY={-Math.PI / 2} />
       </Suspense>
-      {(
-        [
-          [-7.5, -4.5],
-          [-4, 8.5],
-          [6.5, 6.5],
-          [4.5, -8],
-        ] as [number, number][]
-      ).map(([kx, kz], i) => (
-        <group key={i} position={[kx, 0, kz]}>
-          <mesh position={[0, 0.9, 0]} material={PALE}>
-            <boxGeometry args={[1.7, 1.8, 1.7]} />
-          </mesh>
-          <mesh position={[0, 1.95, 0]} material={i === 1 ? CORAL : COB_ROOF}>
-            <boxGeometry args={[1.2, 0.28, 1.2]} />
-          </mesh>
-        </group>
-      ))}
-      <group position={[-1.5, 0, -7.8]}>
-        <mesh position={[0, 0.6, 0]} material={STEEL}>
-          <cylinderGeometry args={[1, 1, 1.2, 18]} />
-        </mesh>
-        <mesh position={[0, 1.65, 0]} material={STEEL}>
-          <cylinderGeometry args={[1, 1, 0.7, 18]} />
-        </mesh>
-      </group>
     </group>
   )
 }
@@ -340,6 +319,7 @@ export function AnandaGyanServer() {
   })
   return (
     <group position={[x, 0, z]}>
+      {/* central brain tower */}
       <mesh position={[-1.55, 3.6, 0]} material={WHITE}>
         <boxGeometry args={[2.1, 7.2, 2.6]} />
       </mesh>
@@ -355,6 +335,36 @@ export function AnandaGyanServer() {
       <mesh ref={gem} position={[0, 8.9, 0]} material={coreMat}>
         <octahedronGeometry args={[0.6, 0]} />
       </mesh>
+
+      {/* the compound: labeled component stations on a factory campus */}
+      <Suspense fallback={null}>
+        {/* perimeter service road */}
+        <Road x1={-15} z1={-8.5} x2={15} z2={-8.5} w={2.6} />
+        <KitModel file="car-delivery" x={6} z={-8.5} scale={2} rotY={Math.PI} />
+
+        {/* MCP gateway station */}
+        <KitModel file="f-structure-tall" x={-9.5} z={-2} scale={2.4} />
+        <LogoBillboard logo="mcp" x={-9.5} z={-2} y={5.2} size={2.1} />
+
+        {/* Claude / model station */}
+        <KitModel file="f-machine-fortified" x={9.5} z={-2.5} scale={2.4} />
+        <LogoBillboard logo="claude" x={9.5} z={-2.5} y={4.6} size={2.1} />
+
+        {/* RAG pipeline: glass pipes feeding the core */}
+        <KitModel file="f-pipe-glass-large-long" x={-5} z={3.5} scale={2.4} rotY={0.35} />
+        <KitModel file="f-pipe-large-bend" x={5.2} z={3.8} scale={2.4} rotY={-1.2} />
+        <TextBadge text="RAG PIPELINE" x={-5.5} z={5.5} y={3.4} />
+
+        {/* vector database: tank + rack row */}
+        <KitModel file="f-tank" x={7.5} z={7.5} scale={2.6} />
+        <TextBadge text="VECTOR DB · 55,500" x={7.5} z={7.5} y={4.4} size={3.6} />
+
+        {/* OAuth gatehouse */}
+        <KitModel file="f-structure-window-wide" x={-11} z={7} scale={2.2} rotY={Math.PI / 2} />
+        <TextBadge text="OAUTH 2.0" x={-11} z={7} y={3.6} size={2.6} />
+      </Suspense>
+
+      {/* server racks flanking the tower */}
       {[-1, 1].map((side) => (
         <group key={side} position={[0, 0, side * 5.2]}>
           {Array.from({ length: 6 }).map((_, i) => (
@@ -403,23 +413,38 @@ export function ProtocolRing() {
       sheet.current.rotation.y = t * 0.35
     }
   })
+  const RING_BUILDINGS = [
+    'ind-building-a',
+    'ind-building-e',
+    'ind-building-i',
+    'ind-building-m',
+    'ind-building-q',
+    'ind-building-t',
+  ]
   return (
     <group position={[x, 0, z]}>
-      {Array.from({ length: 6 }).map((_, i) => {
-        const a = (i / 6) * Math.PI * 2
-        const px = Math.cos(a) * 7
-        const pz = Math.sin(a) * 7
-        return (
-          <group key={i} position={[px, 0, pz]} rotation={[0, -a, 0]}>
-            <mesh position={[0, 1.25, 0]} material={WHITE}>
-              <boxGeometry args={[1.35, 2.5, 1.35]} />
-            </mesh>
-            <mesh position={[0, 2.72, 0]} material={mats[i]}>
-              <boxGeometry args={[1.0, 0.34, 1.0]} />
-            </mesh>
-          </group>
-        )
-      })}
+      <Suspense fallback={null}>
+        {Array.from({ length: 6 }).map((_, i) => {
+          const a = (i / 6) * Math.PI * 2
+          const px = Math.cos(a) * 9
+          const pz = Math.sin(a) * 9
+          return (
+            <group key={i}>
+              <KitModel
+                file={RING_BUILDINGS[i]}
+                x={px}
+                z={pz}
+                scale={2.3}
+                rotY={-a + Math.PI / 2}
+              />
+              {/* floating sync marker above each building */}
+              <mesh position={[px, 4.4, pz]} material={mats[i]}>
+                <octahedronGeometry args={[0.45, 0]} />
+              </mesh>
+            </group>
+          )
+        })}
+      </Suspense>
       <mesh position={[0, 0.5, 0]} material={STEEL}>
         <cylinderGeometry args={[1.5, 1.7, 1, 24]} />
       </mesh>
@@ -430,20 +455,26 @@ export function ProtocolRing() {
   )
 }
 
-/* ---------- cp4: integrations fork (Kenney kiosks + brand logos) ---------- */
+/* ---------- cp4: integrations campus (structured compound, 9 partners) ---------- */
 const KIOSKS: { file: string; logo: string }[] = [
+  // row A — Google Workspace, street-aligned
   { file: 'c-building-a', logo: 'gmail' },
   { file: 'c-building-b', logo: 'drive' },
   { file: 'c-building-c', logo: 'docs' },
   { file: 'c-building-d', logo: 'sheets' },
   { file: 'c-building-e', logo: 'calendar' },
+  // row B — partners
   { file: 'c-building-f', logo: 'notion' },
+  { file: 'c-building-g', logo: 'slack' },
+  { file: 'c-building-h', logo: 'claude' },
+  { file: 'ind-building-i', logo: 'openai' },
 ]
 
 export function ForkField() {
   const { x, z } = NODES.cp4
   return (
     <group>
+      {/* hub tower at the campus center */}
       <group position={[x, 0, z]}>
         <Building x={0} z={0} w={2.6} h={5.2} d={2.6} tiers={2} />
         <mesh position={[0, 5.9, 0]} material={CORAL}>
@@ -451,16 +482,21 @@ export function ForkField() {
         </mesh>
       </group>
       <Suspense fallback={null}>
+        {/* two campus avenues framing the hub, rows face the street */}
+        <Road x1={x - 16} z1={z - 4.8} x2={x + 16} z2={z - 4.8} w={2.6} />
+        <Road x1={x - 16} z1={z + 4.8} x2={x + 16} z2={z + 4.8} w={2.6} />
+        <KitModel file="car-taxi" x={x - 7} z={z - 4.8} scale={1.9} />
+        <KitModel file="car-van" x={x + 8.5} z={z + 4.8} scale={1.9} rotY={Math.PI} />
         {FORK_POINTS.map(([kx, kz], i) => (
           <group key={i}>
             <KitModel
               file={KIOSKS[i].file}
               x={kx}
               z={kz}
-              scale={2.6}
-              rotY={Math.atan2(z - kz, x - kx) + Math.PI / 2}
+              scale={2.4}
+              rotY={kz < z ? 0 : Math.PI}
             />
-            <LogoBillboard logo={KIOSKS[i].logo} x={kx} z={kz} y={4.6} />
+            <LogoBillboard logo={KIOSKS[i].logo} x={kx} z={kz} y={4.6} size={2.1} />
           </group>
         ))}
       </Suspense>
