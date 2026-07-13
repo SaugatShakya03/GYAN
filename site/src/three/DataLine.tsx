@@ -306,7 +306,9 @@ export default function DataLine() {
       : clamp01((u - journey.portU[3] + 0.004) / 0.012)
     forks.forEach((fg, i) => {
       const total = fg.index ? fg.index.count : 0
-      const local = clamp01(flp * 3.5 - i * 0.35)
+      // stagger scaled to fork count so the LAST fork still completes at flp=1
+      const stag = 0.4
+      const local = clamp01(flp * (1 + stag * (forks.length - 1)) - i * stag)
       fg.setDrawRange(0, Math.floor(total * local))
     })
   })
