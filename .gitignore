@@ -17,3 +17,6 @@ npm-debug.log*
 
 # screenshot harness output
 tools/shots/
+
+# raw source asset kits (not needed for the deployed site)
+_asset-inbox/
