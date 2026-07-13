@@ -14,18 +14,25 @@ export default function Hero() {
     if (!el) return
     const words = el.querySelectorAll('.w')
     const kicker = el.querySelector('.hero-kicker')
+    const wordmark = el.querySelector('.hero-wordmark')
     const cue = el.querySelector('.hero-cue')
     const sub = el.querySelector('.hero-sub')
     if (scrollState.reduced) {
-      gsap.set([words, kicker, cue, sub], { opacity: 1, y: 0 })
+      gsap.set([words, kicker, wordmark, cue, sub], { opacity: 1, y: 0 })
       return
     }
     const tl = gsap.timeline({ delay: 0.25 })
     tl.fromTo(
-      kicker,
+      wordmark,
       { opacity: 0, y: 16 },
       { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' },
     )
+      .fromTo(
+        kicker,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
+        '-=0.35',
+      )
       .fromTo(
         words,
         { opacity: 0, y: 44 },
@@ -65,8 +72,11 @@ export default function Hero() {
     <section className="hero" id="hero" data-node="hero">
       <div className="hero-inner" ref={ref}>
         <div className="hero-glow" />
+        <div className="hero-wordmark" style={{ opacity: 0 }}>
+          GYA<b>N</b>
+        </div>
         <span className="kicker hero-kicker" style={{ opacity: 0 }}>
-          Gyan
+          An Agentic MCP-RAG Architecture for Enterprise Intelligence
         </span>
         <h1 aria-label="Enterprise answers you can prove.">
           {WORDS.map((w, i) => (

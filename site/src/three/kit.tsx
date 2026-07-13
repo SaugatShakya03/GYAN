@@ -2,13 +2,14 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
 import { useGLTF, Billboard } from '@react-three/drei'
+import { PAL } from '../lib/palette'
 
 const BASE = import.meta.env.BASE_URL
 
-// one shared monochrome material — VECTR-style white world, geometry does the detail
+// one shared monochrome material — bright near-white, geometry does the detail
 const KIT_WHITE = new THREE.MeshStandardMaterial({
-  color: '#f7fafd',
-  roughness: 0.92,
+  color: PAL.kit,
+  roughness: 0.9,
 })
 
 export function KitModel({

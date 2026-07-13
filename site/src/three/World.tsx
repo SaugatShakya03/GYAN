@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import DotFloor from './DotFloor'
 import DataLine from './DataLine'
 import { KitModel } from './kit'
+import { PAL } from '../lib/palette'
 import {
   AnandaGyanServer,
   ClaudeGlyph,
@@ -20,15 +21,15 @@ import { NODES } from './map'
 export default function World() {
   return (
     <group>
-      {/* light — bright and airy: white tops, soft blue-gray sides */}
-      <hemisphereLight args={['#ffffff', '#c9dbe9', 0.9]} />
-      <directionalLight position={[60, 90, 30]} intensity={0.6} />
-      <ambientLight intensity={0.22} />
+      {/* light — bright & airy, WARM neutral bounce (kills the old steely blue) */}
+      <hemisphereLight args={['#ffffff', PAL.hemiBottom, 1.05]} />
+      <directionalLight position={[60, 90, 30]} intensity={0.55} />
+      <ambientLight intensity={0.34} />
 
-      {/* ground — near-white ice blue */}
+      {/* ground — pastel base */}
       <mesh position={[-100, -0.02, 4]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[600, 340]} />
-        <meshStandardMaterial color="#e9f2f8" roughness={1} />
+        <meshStandardMaterial color={PAL.ground} roughness={1} />
       </mesh>
       <DotFloor />
 

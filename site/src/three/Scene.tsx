@@ -5,6 +5,7 @@ import { EffectComposer, Bloom } from '@react-three/postprocessing'
 import World from './World'
 import CameraRig from './CameraRig'
 import { journeyAt, scrollState } from '../lib/store'
+import { PAL } from '../lib/palette'
 
 /** bloom breathes up whenever the beam is parked at a checkpoint */
 function targetBloom(p: number): number {
@@ -60,7 +61,7 @@ export default function Scene() {
         }}
         frameloop={reduced ? 'demand' : 'always'}
       >
-        <color attach="background" args={['#dcebf4']} />
+        <color attach="background" args={[PAL.bg]} />
         <World />
         <CameraRig />
         {!reduced && !coarse && <Effects />}

@@ -20,12 +20,12 @@ const CPS: CP[] = [
     num: '01',
     short: 'Meridian Health',
     kicker: 'Where it starts',
-    title: 'A compliance officer needs an answer she can defend.',
+    title: 'A senior executive needs an answer they can defend.',
     body: (
       <>
-        Meridian Health&rsquo;s Chief Compliance Officer asks in plain
-        language, the same way she would ask a colleague. No SQL. No
-        dashboard. No ticket to the data team.
+        A senior executive at Meridian Health asks in plain language, the
+        same way they would ask a colleague. No SQL. No dashboard. No ticket
+        to the data team.
       </>
     ),
     quote:
@@ -78,7 +78,7 @@ const CPS: CP[] = [
     num: '05',
     short: 'Response with provenance',
     kicker: 'The handoff',
-    title: 'She gets an answer she can put her name on.',
+    title: 'They get an answer they can put their name on.',
     body: (
       <>
         What comes back is not a guess. It is a report with its evidence
