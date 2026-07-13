@@ -117,31 +117,36 @@ export function TextBadge({
   y?: number
   size?: number
 }) {
-  const tex = useMemo(() => {
+  // auto-fit: size the canvas to the text so nothing clips
+  const { tex, aspect } = useMemo(() => {
     const canvas = document.createElement('canvas')
-    canvas.width = 320
-    canvas.height = 96
     const g = canvas.getContext('2d')!
+    const font = '600 34px "JetBrains Mono", monospace'
+    g.font = font
+    const w = Math.ceil(g.measureText(text).width) + 56
+    const h = 96
+    canvas.width = w
+    canvas.height = h
     g.fillStyle = '#ffffff'
     g.beginPath()
-    g.roundRect(4, 4, 312, 88, 44)
+    g.roundRect(3, 3, w - 6, h - 6, 44)
     g.fill()
     g.strokeStyle = 'rgba(22, 19, 31, 0.1)'
     g.lineWidth = 3
     g.stroke()
     g.fillStyle = '#16131f'
-    g.font = '600 34px "JetBrains Mono", monospace'
+    g.font = font
     g.textAlign = 'center'
     g.textBaseline = 'middle'
-    g.fillText(text, 160, 52)
+    g.fillText(text, w / 2, h / 2 + 1)
     const t = new THREE.CanvasTexture(canvas)
     t.colorSpace = THREE.SRGBColorSpace
-    return t
+    return { tex: t, aspect: w / h }
   }, [text])
   return (
     <Billboard position={[x, y, z]}>
       <mesh>
-        <planeGeometry args={[size, size * 0.3]} />
+        <planeGeometry args={[size * 0.32 * aspect, size * 0.32]} />
         <meshBasicMaterial map={tex} transparent depthWrite={false} />
       </mesh>
     </Billboard>

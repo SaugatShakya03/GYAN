@@ -11,10 +11,12 @@ interface Pal3D {
   kit: string
 }
 
+// More chroma in the base so it reads as a PASTEL (not gray), brighter kit +
+// ground so buildings pop against the bloom.
 const PALETTES: Record<PalName, Pal3D> = {
-  lavender: { bg: '#f3f1f8', ground: '#efedf6', hemiBottom: '#ece9f3', kit: '#fbfaff' },
-  cream: { bg: '#f6f2ea', ground: '#f1ede3', hemiBottom: '#efe8da', kit: '#fdfbf6' },
-  mint: { bg: '#eef5f0', ground: '#e9f2ec', hemiBottom: '#e4efe8', kit: '#f8fdfa' },
+  lavender: { bg: '#ece6f6', ground: '#e7e0f2', hemiBottom: '#efe9f7', kit: '#ffffff' },
+  cream: { bg: '#f6efe1', ground: '#f0e8d6', hemiBottom: '#f3ecdc', kit: '#fffdf6' },
+  mint: { bg: '#e7f2eb', ground: '#dfeee6', hemiBottom: '#e6f1ea', kit: '#fbfffc' },
 }
 
 const req =

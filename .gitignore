@@ -14,3 +14,6 @@ npm-debug.log*
 # editor
 .vscode/
 .idea/
+
+# screenshot harness output
+tools/shots/

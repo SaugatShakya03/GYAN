@@ -9,9 +9,9 @@ import { FORK_POINTS, NODES } from './map'
 import { KitModel, LogoBillboard, Road, TextBadge } from './kit'
 
 /* ---------- shared materials ---------- */
-const WHITE = new THREE.MeshStandardMaterial({ color: '#fbfdff', roughness: 0.92 })
-const PALE = new THREE.MeshStandardMaterial({ color: '#eef4fa', roughness: 0.95 })
-const STEEL = new THREE.MeshStandardMaterial({ color: '#dde7f1', roughness: 0.85 })
+const WHITE = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82 })
+const PALE = new THREE.MeshStandardMaterial({ color: '#f4f0fb', roughness: 0.9 })
+const STEEL = new THREE.MeshStandardMaterial({ color: '#e4ddf1', roughness: 0.82 })
 const FIG = new THREE.MeshStandardMaterial({ color: '#e9f0f7', roughness: 0.9 })
 const CORAL = new THREE.MeshStandardMaterial({
   color: '#ff4d3d',

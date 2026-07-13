@@ -140,37 +140,137 @@ function ProofModal({ onClose }: { onClose: () => void }) {
   )
 }
 
+const COMPONENTS: { tag: string; name: string; body: ReactNode }[] = [
+  {
+    tag: 'Protocol',
+    name: 'Model Context Protocol (MCP)',
+    body: (
+      <>
+        A session-based JSON-RPC layer that standardizes how the model
+        discovers and calls tools at runtime. It collapses the N&times;M
+        integration problem, where N applications each need custom connectors
+        to M data sources, into N+M. Think USB-C for AI: one interface, any
+        compliant tool.
+      </>
+    ),
+  },
+  {
+    tag: 'Retrieval',
+    name: 'Retrieval-Augmented Generation',
+    body: (
+      <>
+        Pairs the model&rsquo;s parametric memory with a non-parametric corpus.
+        At query time an encoder embeds the question, the top-K passages are
+        retrieved by cosine similarity, and the model answers grounded in that
+        evidence instead of fabricating from weights alone. This is the
+        mechanism that suppresses hallucination.
+      </>
+    ),
+  },
+  {
+    tag: 'Storage',
+    name: 'Vector database · ChromaDB',
+    body: (
+      <>
+        55,500 patient records, chunked and embedded, stored alongside their
+        source text and metadata. High-dimensional similarity search returns
+        the exact passages behind every figure, so each answer keeps a path
+        back to its evidence.
+      </>
+    ),
+  },
+  {
+    tag: 'Reasoning',
+    name: 'The model · Claude Sonnet 4.6',
+    body: (
+      <>
+        Identical in both the baseline and the treatment condition. Holding the
+        model constant is the whole point: any gain in citation quality is
+        attributable to the architecture, not to a stronger model.
+      </>
+    ),
+  },
+  {
+    tag: 'Provenance',
+    name: 'Enterprise Response Framework',
+    body: (
+      <>
+        A structured output contract enforcing a six-step citation protocol.
+        Every analytical claim ships with the records it used, the calculation
+        it ran, and the steps an auditor would follow to reproduce it.
+      </>
+    ),
+  },
+  {
+    tag: 'Access',
+    name: 'OAuth 2.0 + agentic layer',
+    body: (
+      <>
+        Delegated, scoped access to Drive, Gmail, Notion, and Calendar. Tokens
+        are stored securely and refreshed automatically. The model senses which
+        tools are available at runtime and executes multi-step actions, never
+        beyond granted scopes.
+      </>
+    ),
+  },
+]
+
 function InsideModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
+      <div className="modal modal-wide" onClick={(e) => e.stopPropagation()}>
         <button className="modal-x" onClick={onClose} aria-label="Close">
           ×
         </button>
-        <span className="kicker">Inside the Gyan server</span>
+        <div className="modal-brand">
+          GYA<b>N</b>
+        </div>
+        <span className="kicker">Inside the architecture</span>
         <h3>What happens between the question and the proof.</h3>
+        <p className="modal-lede">
+          The same language model runs on both sides of the study. Everything
+          that changes what an answer can prove lives in the architecture
+          around it. Here is that architecture, end to end.
+        </p>
+
         <div className="diagram">
-          <div className="dbox in">Plain-language question</div>
+          <div className="dbox in">Plain-language query</div>
           <div className="dline" />
           <div className="dbox hub">Gyan MCP server</div>
           <div className="dline" />
           <div className="drow">
             <div className="dbox">Retrieval pipeline</div>
             <div className="dbox">
-              Vector database
+              ChromaDB
               <small>55,500 records</small>
             </div>
-            <div className="dbox">The model</div>
+            <div className="dbox">Claude Sonnet 4.6</div>
           </div>
           <div className="dline" />
-          <div className="dbox">Citation layer</div>
+          <div className="dbox">Six-step citation protocol</div>
           <div className="dline" />
           <div className="dbox out">Response with provenance</div>
         </div>
-        <p className="dnote">
-          Every retrieval is logged, every passage keeps its source, and the
-          model only answers from what it can cite.
-        </p>
+
+        <div className="comp-grid">
+          {COMPONENTS.map((c) => (
+            <div className="comp" key={c.name}>
+              <span className="comp-tag">{c.tag}</span>
+              <h4>{c.name}</h4>
+              <p>{c.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="note">
+          Drawn from the Independent Study thesis,{' '}
+          <i>
+            Trust but Verify: Evaluating an Agentic MCP-RAG Architecture for
+            Reliable Enterprise Intelligence
+          </i>
+          . Request the full paper for the methodology, evaluation design, and
+          statistical results.
+        </div>
       </div>
     </div>
   )
