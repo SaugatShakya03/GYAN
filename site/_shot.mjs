@@ -79,6 +79,28 @@ await page.evaluate(() => document.querySelectorAll('.cp-action')[1]?.click())
 await sleep(700)
 await shot('modal-proof')
 await page.evaluate(() => document.querySelector('.modal-x')?.click())
+await sleep(400)
+
+// integrations modal (cp4 "See all integrations")
+await parkAt('cp4', 0.28)
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll('.cp-action')]
+  btns[btns.length - 1]?.click()
+})
+await sleep(800)
+await shot('modal-integrations')
+await page.evaluate(() => document.querySelector('.modal-x')?.click())
+
+// story coming-soon (header nav)
+await page.evaluate(() => {
+  const a = [...document.querySelectorAll('.nav a')].find(
+    (n) => n.textContent.trim() === 'Story',
+  )
+  a?.click()
+})
+await sleep(700)
+await shot('modal-story')
+await page.evaluate(() => document.querySelector('.modal-x')?.click())
 
 // capabilities panel
 await parkAt('caps', 0.12)

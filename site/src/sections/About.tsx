@@ -29,6 +29,11 @@ export default function About() {
             pipeline, wired the enterprise integrations, and ran the
             controlled evaluation behind every number on this page.
           </p>
+          <p className="lede" data-r>
+            The idea came to me in April 2025, after I took my team to Google
+            Cloud Next &rsquo;25. I built it independently over the year that
+            followed.
+          </p>
           <div className="cta-row" data-r>
             <a
               className="btn btn-primary"

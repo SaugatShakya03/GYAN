@@ -6,12 +6,12 @@
   --ink: #16131f;
   --ink-soft: #4a4658;
   --muted: #928da3;
-  --accent: #2f5bff;
-  --accent-2: #4b5be8;
+  --accent: #ea4335;
+  --accent-2: #c5221f;
   --data: #c9920e;
   --gold: #e8b23a;
   --ok: #16b37f;
-  --road: #2f5bff;
+  --road: #8a8397;
   --line: rgba(5, 4, 25, 0.08);
   --glass: rgba(255, 255, 255, 0.78);
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -280,18 +280,23 @@ h3 {
   margin-bottom: 14px;
 }
 .hero-wordmark b {
-  color: var(--data);
+  color: var(--ink);
   font-weight: 700;
-}
-.hero .hero-kicker {
-  max-width: 34ch;
-  margin: 0 auto 26px;
-  line-height: 1.5;
 }
 .hero h1 {
   position: relative;
   font-size: clamp(38px, 5.6vw, 80px);
   max-width: 14ch;
+}
+.hero-desc {
+  position: relative;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(16px, 1.55vw, 22px);
+  letter-spacing: 0.005em;
+  color: var(--ink-soft);
+  margin-top: 30px;
+  max-width: 30ch;
 }
 .hero h1 .w {
   display: inline-block;
@@ -739,8 +744,8 @@ h3 {
   background: rgba(22, 179, 127, 0.12);
 }
 .chip.road {
-  color: var(--accent);
-  background: rgba(47, 91, 255, 0.10);
+  color: #6d6780;
+  background: rgba(138, 131, 151, 0.16);
 }
 
 /* ============ checkpoint journey ============ */
@@ -915,7 +920,7 @@ h3 {
   margin-bottom: 16px;
 }
 .modal-brand b {
-  color: var(--data);
+  color: var(--ink);
 }
 .modal h3 {
   font-size: clamp(22px, 2.6vw, 32px);
@@ -959,6 +964,109 @@ h3 {
   font-size: 13px;
   line-height: 1.6;
   color: var(--ink-soft);
+}
+
+/* integrations modal */
+.int-group {
+  margin-top: 22px;
+}
+.int-group h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.int-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 10px;
+}
+.int-tool {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-2);
+  position: relative;
+}
+.int-tool.live {
+  background: var(--surface);
+  border-color: rgba(22, 179, 127, 0.28);
+}
+.int-tool img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.int-tool span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.int-tool i {
+  position: absolute;
+  right: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.int-tool .dot-live {
+  background: var(--ok);
+}
+.int-tool .dot-road {
+  background: #b9b2c6;
+}
+
+/* coming-soon modal */
+.soon {
+  text-align: center;
+  padding: 20px 4px 6px;
+}
+.soon .soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(234, 67, 53, 0.28);
+  border-radius: 999px;
+  padding: 8px 16px;
+  margin-bottom: 22px;
+}
+.soon .soon-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.soon-frames {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 26px;
+}
+.soon-frame {
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  border: 1px dashed rgba(22, 19, 31, 0.18);
+  background: var(--bg-2);
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+  padding: 14px;
+  line-height: 1.5;
 }
 .modal-x {
   position: absolute;

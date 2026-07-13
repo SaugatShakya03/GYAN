@@ -13,17 +13,12 @@ const WHITE = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82
 const PALE = new THREE.MeshStandardMaterial({ color: '#f4f0fb', roughness: 0.9 })
 const STEEL = new THREE.MeshStandardMaterial({ color: '#e4ddf1', roughness: 0.82 })
 const FIG = new THREE.MeshStandardMaterial({ color: '#e9f0f7', roughness: 0.9 })
-const CORAL = new THREE.MeshStandardMaterial({
-  color: '#ff4d3d',
-  emissive: '#ff4d3d',
-  emissiveIntensity: 1.4,
-  roughness: 0.5,
-})
+// retired cobalt: the 3D world speaks ONE light — warm gold — for homogeneity
 const COBALT_GLOW = () =>
   new THREE.MeshStandardMaterial({
-    color: '#2f5bff',
-    emissive: '#2f5bff',
-    emissiveIntensity: 1.8,
+    color: '#ffd98a',
+    emissive: '#f0a828',
+    emissiveIntensity: 1.9,
     roughness: 0.4,
   })
 const GOLD_GLOW = () =>
@@ -472,13 +467,69 @@ const KIOSKS: { file: string; logo: string }[] = [
 
 export function ForkField() {
   const { x, z } = NODES.cp4
+  const beacon = useRef<THREE.Mesh>(null)
+  const ring1 = useRef<THREE.Mesh>(null)
+  const ring2 = useRef<THREE.Mesh>(null)
+  const beaconMat = useMemo(GOLD_GLOW, [])
+  const ringMat = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: '#ffca55',
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    [],
+  )
+  useFrame((s) => {
+    const t = s.clock.elapsedTime
+    const j = journeyAt(scrollState.p)
+    // "connected to all integrations" pulse while parked at cp4
+    const on = j.active === 3 ? 1 : 0
+    const pulse = 0.5 + 0.5 * Math.sin(t * 2.4)
+    beaconMat.emissiveIntensity = THREE.MathUtils.lerp(
+      beaconMat.emissiveIntensity,
+      on ? 2.4 + pulse * 1.2 : 1.0,
+      0.08,
+    )
+    ringMat.opacity = THREE.MathUtils.lerp(ringMat.opacity, on * 0.4, 0.08)
+    if (beacon.current) beacon.current.scale.setScalar(1 + on * pulse * 0.18)
+    // expanding concentric rings (connection ripples)
+    if (ring1.current) {
+      const p1 = (t * 0.35) % 1
+      ring1.current.scale.setScalar(1 + p1 * 2.2)
+      ;(ring1.current.material as THREE.Material).opacity = on * (1 - p1) * 0.35
+    }
+    if (ring2.current) {
+      const p2 = (t * 0.35 + 0.5) % 1
+      ring2.current.scale.setScalar(1 + p2 * 2.2)
+      ;(ring2.current.material as THREE.Material).opacity = on * (1 - p2) * 0.35
+    }
+  })
   return (
     <group>
-      {/* hub tower at the campus center */}
+      {/* hub tower + pulsing connection beacon at the campus center */}
       <group position={[x, 0, z]}>
         <Building x={0} z={0} w={2.6} h={5.2} d={2.6} tiers={2} />
-        <mesh position={[0, 5.9, 0]} material={CORAL}>
+        <mesh ref={beacon} position={[0, 5.9, 0]} material={beaconMat}>
           <octahedronGeometry args={[0.5, 0]} />
+        </mesh>
+        <mesh
+          ref={ring1}
+          position={[0, 0.08, 0]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          material={ringMat.clone()}
+        >
+          <ringGeometry args={[6, 6.5, 60]} />
+        </mesh>
+        <mesh
+          ref={ring2}
+          position={[0, 0.08, 0]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          material={ringMat.clone()}
+        >
+          <ringGeometry args={[6, 6.5, 60]} />
         </mesh>
       </group>
       <Suspense fallback={null}>

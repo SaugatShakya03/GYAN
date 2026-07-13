@@ -13,12 +13,11 @@ export default function Hero() {
     const el = ref.current
     if (!el) return
     const words = el.querySelectorAll('.w')
-    const kicker = el.querySelector('.hero-kicker')
+    const desc = el.querySelector('.hero-desc')
     const wordmark = el.querySelector('.hero-wordmark')
     const cue = el.querySelector('.hero-cue')
-    const sub = el.querySelector('.hero-sub')
     if (scrollState.reduced) {
-      gsap.set([words, kicker, wordmark, cue, sub], { opacity: 1, y: 0 })
+      gsap.set([words, desc, wordmark, cue], { opacity: 1, y: 0 })
       return
     }
     const tl = gsap.timeline({ delay: 0.25 })
@@ -28,43 +27,25 @@ export default function Hero() {
       { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' },
     )
       .fromTo(
-        kicker,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
-        '-=0.35',
-      )
-      .fromTo(
         words,
         { opacity: 0, y: 44 },
         { opacity: 1, y: 0, duration: 1.05, ease: 'power3.out', stagger: 0.09 },
         '-=0.3',
       )
       .fromTo(
+        desc,
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+        '-=0.5',
+      )
+      .fromTo(
         cue,
         { opacity: 0 },
         { opacity: 1, duration: 0.8, ease: 'power2.out' },
-        '-=0.35',
+        '-=0.4',
       )
-    // the sub-line appears only once the visitor starts scrolling
-    const subTw = gsap.fromTo(
-      sub,
-      { opacity: 0, y: 24 },
-      {
-        opacity: 1,
-        y: 0,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: el.parentElement,
-          start: '4% top',
-          end: '18% top',
-          scrub: 0.4,
-        },
-      },
-    )
     return () => {
       tl.kill()
-      subTw.scrollTrigger?.kill()
-      subTw.kill()
     }
   }, [])
 
@@ -75,9 +56,6 @@ export default function Hero() {
         <div className="hero-wordmark" style={{ opacity: 0 }}>
           GYA<b>N</b>
         </div>
-        <span className="kicker hero-kicker" style={{ opacity: 0 }}>
-          An Agentic MCP-RAG Architecture for Enterprise Intelligence
-        </span>
         <h1 aria-label="Enterprise answers you can prove.">
           {WORDS.map((w, i) => (
             <span key={i}>
@@ -88,9 +66,8 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-        <p className="lede hero-sub" style={{ opacity: 0 }}>
-          AI that retrieves the evidence, cites its sources, and leaves an
-          audit trail.
+        <p className="hero-desc" style={{ opacity: 0 }}>
+          An Agentic MCP-RAG Architecture for Enterprise Intelligence
         </p>
         <div className="hero-cue" style={{ opacity: 0 }}>
           <span>Scroll to follow the data</span>
