@@ -229,9 +229,9 @@ export function MeridianCampus() {
         {/* campus street with an ambulance pulling in + parked cars */}
         <Road x1={-16} z1={-9.5} x2={14} z2={-9.5} w={3} />
         <Road x1={9.5} z1={-9.5} x2={9.5} z2={8} w={2.4} />
-        <KitModel file="car-ambulance" x={3.5} z={-9.5} scale={2.1} rotY={Math.PI} />
-        <KitModel file="car-sedan" x={-7} z={-11.5} scale={2} rotY={0.06} />
-        <KitModel file="car-suv" x={-11.5} z={-11.5} scale={2} rotY={-0.05} />
+        <KitModel file="car-ambulance" x={3.5} z={-9.5} scale={0.8} rotY={Math.PI} />
+        <KitModel file="car-sedan" x={-7} z={-10.4} scale={0.72} rotY={0.06} />
+        <KitModel file="car-suv" x={-11.5} z={-10.4} scale={0.72} rotY={-0.05} />
         {/* aligned clinic wing row, one clean street-facing line */}
         <KitModel file="c-building-b" x={-12} z={7} scale={2.3} rotY={Math.PI} />
         <KitModel file="c-building-d" x={-6} z={7.6} scale={2.3} rotY={Math.PI} />
@@ -340,28 +340,28 @@ export function AnandaGyanServer() {
       <Suspense fallback={null}>
         {/* perimeter service road */}
         <Road x1={-15} z1={-8.5} x2={15} z2={-8.5} w={2.6} />
-        <KitModel file="car-delivery" x={6} z={-8.5} scale={2} rotY={Math.PI} />
+        <KitModel file="car-delivery" x={6} z={-8.5} scale={0.75} rotY={Math.PI} />
 
-        {/* MCP gateway station */}
-        <KitModel file="f-structure-tall" x={-9.5} z={-2} scale={2.4} />
-        <LogoBillboard logo="mcp" x={-9.5} z={-2} y={5.2} size={2.1} />
+        {/* MCP gateway station — a real gatehouse, not a wall segment */}
+        <KitModel file="i-building-g" x={-9.5} z={-2} scale={2.4} rotY={Math.PI / 2} />
+        <LogoBillboard logo="mcp" x={-9.5} z={-2} y={4.6} size={2.1} />
 
         {/* Claude / model station */}
         <KitModel file="f-machine-fortified" x={9.5} z={-2.5} scale={2.4} />
-        <LogoBillboard logo="claude" x={9.5} z={-2.5} y={4.6} size={2.1} />
+        <LogoBillboard logo="claude" x={9.5} z={-2.5} y={4.9} size={2.1} />
 
         {/* RAG pipeline: glass pipes feeding the core */}
-        <KitModel file="f-pipe-glass-large-long" x={-5} z={3.5} scale={2.4} rotY={0.35} />
-        <KitModel file="f-pipe-large-bend" x={5.2} z={3.8} scale={2.4} rotY={-1.2} />
-        <TextBadge text="RAG PIPELINE" x={-5.5} z={5.5} y={3.4} />
+        <KitModel file="f-pipe-glass-large-long" x={-5} z={3.5} scale={1.9} rotY={0.35} />
+        <KitModel file="f-pipe-large-bend" x={5.2} z={3.8} scale={1.9} rotY={-1.2} />
+        <TextBadge text="RAG PIPELINE" x={-5} z={4.2} y={3.2} />
 
-        {/* vector database: tank + rack row */}
-        <KitModel file="f-tank" x={7.5} z={7.5} scale={2.6} />
-        <TextBadge text="VECTOR DB · 55,500" x={7.5} z={7.5} y={4.4} size={3.6} />
+        {/* vector database: a proper silo, sized for its importance */}
+        <KitModel file="i-chimney-large" x={7.5} z={7.5} scale={3.0} />
+        <TextBadge text="VECTOR DB · 55,500" x={7.5} z={7.5} y={6.4} size={3.6} />
 
         {/* OAuth gatehouse */}
-        <KitModel file="f-structure-window-wide" x={-11} z={7} scale={2.2} rotY={Math.PI / 2} />
-        <TextBadge text="OAUTH 2.0" x={-11} z={7} y={3.6} size={2.6} />
+        <KitModel file="f-structure-window-wide" x={-11} z={7} scale={2.0} rotY={Math.PI / 2} />
+        <TextBadge text="OAUTH 2.0" x={-11} z={7} y={7.2} size={2.6} />
       </Suspense>
 
       {/* server racks flanking the tower */}
@@ -485,8 +485,8 @@ export function ForkField() {
         {/* two campus avenues framing the hub, rows face the street */}
         <Road x1={x - 16} z1={z - 4.8} x2={x + 16} z2={z - 4.8} w={2.6} />
         <Road x1={x - 16} z1={z + 4.8} x2={x + 16} z2={z + 4.8} w={2.6} />
-        <KitModel file="car-taxi" x={x - 7} z={z - 4.8} scale={1.9} />
-        <KitModel file="car-van" x={x + 8.5} z={z + 4.8} scale={1.9} rotY={Math.PI} />
+        <KitModel file="car-taxi" x={x - 7} z={z - 4.8} scale={0.72} />
+        <KitModel file="car-van" x={x + 8.5} z={z + 4.8} scale={0.72} rotY={Math.PI} />
         {FORK_POINTS.map(([kx, kz], i) => (
           <group key={i}>
             <KitModel

@@ -57,9 +57,9 @@ export default function World() {
         {/* downtown street grid + traffic */}
         <Road x1={-10} z1={10.5} x2={20} z2={10.5} w={3} />
         <Road x1={8.5} z1={-12} x2={8.5} z2={10.5} w={2.6} />
-        <KitModel file="car-sedan" x={2} z={10.5} scale={2} />
-        <KitModel file="car-suv" x={8.5} z={-3} scale={2} rotY={Math.PI / 2} />
-        <KitModel file="car-police" x={14} z={11.8} scale={1.9} rotY={Math.PI} />
+        <KitModel file="car-sedan" x={2} z={10.5} scale={0.72} />
+        <KitModel file="car-suv" x={8.5} z={-3} scale={0.72} rotY={Math.PI / 2} />
+        <KitModel file="car-police" x={14} z={11.8} scale={0.72} rotY={Math.PI} />
       </Suspense>
       <ContainerYard x={13} z={7} />
 
@@ -71,14 +71,14 @@ export default function World() {
       <ForkField />
       <HandoffPedestal />
 
-      {/* distant filler so travel legs aren't empty */}
+      {/* distant filler so travel legs aren't empty (real massing, no pencil towers) */}
       <Suspense fallback={null}>
-        <KitModel file="c-low-detail-building-a" x={-26} z={-12} scale={2.8} />
-        <KitModel file="c-low-detail-building-b" x={-60} z={24} scale={2.6} rotY={0.7} />
-        <KitModel file="c-low-detail-building-wide-a" x={-84} z={-15} scale={2.8} />
-        <KitModel file="c-low-detail-building-a" x={-118} z={20} scale={2.4} rotY={-0.5} />
-        <KitModel file="c-low-detail-building-b" x={-152} z={-17} scale={2.7} />
-        <KitModel file="c-low-detail-building-wide-a" x={-190} z={24} scale={2.5} rotY={0.6} />
+        <KitModel file="ind-building-q" x={-26} z={-12} scale={2.4} />
+        <KitModel file="c-building-skyscraper-c" x={-60} z={24} scale={1.7} rotY={0.7} />
+        <KitModel file="ind-building-a" x={-84} z={-15} scale={2.4} />
+        <KitModel file="c-building-skyscraper-e" x={-118} z={20} scale={1.6} rotY={-0.5} />
+        <KitModel file="ind-building-t" x={-152} z={-17} scale={2.5} />
+        <KitModel file="c-building-skyscraper-a" x={-190} z={24} scale={1.8} rotY={0.6} />
       </Suspense>
 
       {/* ambient life */}
