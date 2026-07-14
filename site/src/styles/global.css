@@ -776,6 +776,20 @@ h3 {
   align-items: center;
   gap: 13px;
   padding: 7px 10px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+  font-family: inherit;
+}
+.cp-list.on .cp-row:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+.cp-list.on .cp-row:hover .cp-short {
+  color: var(--ink);
 }
 .cp-num {
   font-family: var(--font-mono);
@@ -1022,6 +1036,121 @@ h3 {
 .int-tool .dot-road {
   background: #b9b2c6;
 }
+.int-mono {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.02em;
+}
+
+/* 3D hover tooltip */
+.tip3d {
+  position: fixed;
+  z-index: 90;
+  max-width: 244px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.45;
+  pointer-events: none;
+  box-shadow: 0 12px 30px rgba(10, 24, 44, 0.3);
+}
+
+/* works-with logo strip in the capabilities section */
+.works-strip {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 40px);
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1180px;
+  margin: 40px auto 0;
+  width: 100%;
+  padding: 22px clamp(20px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.works-strip:hover {
+  border-color: rgba(234, 67, 53, 0.4);
+  box-shadow: 0 14px 34px rgba(23, 48, 77, 0.08);
+}
+.works-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.works-logos {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 22px);
+  flex-wrap: wrap;
+  flex: 1;
+  justify-content: center;
+}
+.works-logos img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  opacity: 0.9;
+}
+.works-cta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .works-cta,
+  .works-label {
+    display: none;
+  }
+}
+
+/* story coming-soon photo frames */
+.soon-frame {
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+}
+.soon-frame img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+.soon-frame figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #fff;
+  background: rgba(5, 4, 25, 0.6);
+  padding: 5px 10px;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
 
 /* coming-soon modal */
 .soon {
@@ -1189,21 +1318,24 @@ h3 {
 }
 .outro-line {
   grid-area: 1 / 1;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: clamp(30px, 5vw, 64px);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   opacity: 0;
   max-width: 20ch;
 }
 .outro-final .gy {
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: clamp(64px, 11vw, 150px);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   display: block;
   color: var(--ink);
 }
 .outro-final .gy b {
-  color: var(--data);
+  color: var(--ink);
+  font-weight: 700;
 }
 .outro-final .tail {
   display: block;
@@ -1238,6 +1370,9 @@ h3 {
   box-shadow: 0 30px 70px rgba(23, 48, 77, 0.18);
 }
 .about h2 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-size: clamp(30px, 3.6vw, 48px);
   margin-bottom: 20px;
   max-width: 16ch;

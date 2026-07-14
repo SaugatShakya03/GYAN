@@ -7,6 +7,7 @@ import Checkpoints from './sections/Checkpoints'
 import Capabilities from './sections/Agentic'
 import Outro from './sections/Outro'
 import About from './sections/About'
+import Overlays from './sections/Overlays'
 
 const Scene = lazy(() => import('./three/Scene'))
 
@@ -28,6 +29,7 @@ export default function App() {
         <Outro />
         <About />
       </main>
+      <Overlays />
     </>
   )
 }

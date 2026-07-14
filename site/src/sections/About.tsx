@@ -14,9 +14,9 @@ export default function About() {
         />
         <div>
           <span className="kicker" data-r>
-            About the author
+            About
           </span>
-          <h2 data-r>Built end-to-end by one data scientist.</h2>
+          <h2 data-r>Meet the creator.</h2>
           <p className="lede" data-r>
             I&rsquo;m Saugat Shakya, a data scientist and College of Wooster
             graduate, class of 2026. Gyan began as my Independent Study

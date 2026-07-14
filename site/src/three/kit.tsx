@@ -3,6 +3,8 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { useGLTF, Billboard } from '@react-three/drei'
 import { PAL } from '../lib/palette'
+import { scrollState } from '../lib/store'
+import { showTip, hideTip } from '../lib/ui'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -153,19 +155,22 @@ export function TextBadge({
   )
 }
 
-/** rounded white card with a brand logo, always facing the camera */
+/** rounded white card with a brand logo, always facing the camera.
+ *  Hovering shows a tooltip (`tip`) describing what it is + how the server uses it. */
 export function LogoBillboard({
   logo,
   x,
   z,
   y = 4,
   size = 2.4,
+  tip,
 }: {
   logo: string
   x: number
   z: number
   y?: number
   size?: number
+  tip?: string
 }) {
   const tex = useMemo(() => {
     const canvas = document.createElement('canvas')
@@ -193,7 +198,25 @@ export function LogoBillboard({
   }, [logo])
   return (
     <Billboard position={[x, y, z]}>
-      <mesh>
+      <mesh
+        onPointerOver={
+          tip && !scrollState.coarse
+            ? (e) => {
+                e.stopPropagation()
+                document.body.style.cursor = 'help'
+                showTip(tip)
+              }
+            : undefined
+        }
+        onPointerOut={
+          tip && !scrollState.coarse
+            ? () => {
+                document.body.style.cursor = ''
+                hideTip()
+              }
+            : undefined
+        }
+      >
         <planeGeometry args={[size, size]} />
         <meshBasicMaterial map={tex} transparent depthWrite={false} />
       </mesh>

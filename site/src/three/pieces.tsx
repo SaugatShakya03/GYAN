@@ -8,6 +8,24 @@ import { journeyAt, scrollState } from '../lib/store'
 import { FORK_POINTS, NODES } from './map'
 import { KitModel, LogoBillboard, Road, TextBadge } from './kit'
 
+// hover-tooltip copy: what each component is + how the server uses it
+const TIPS: Record<string, string> = {
+  mcp: 'MCP. The protocol that lets the model discover and call every tool through one standard interface.',
+  claude:
+    'Claude Sonnet 4.6. The model that reasons over the retrieved evidence. The same model runs on both sides of the study.',
+  vectordb:
+    'ChromaDB. The vector database. It stores all 55,500 records as embeddings and returns the closest matches to a query.',
+  rag: 'RAG pipeline. Retrieves the top matching records and hands the model only what it can cite.',
+  gmail: 'Gmail. Reads and drafts email. A person always sends.',
+  drive: 'Google Drive. Reads authorized documents and uploads generated files.',
+  docs: 'Google Docs. Creates and edits documents from a query result.',
+  sheets: 'Google Sheets. Pulls data and writes back updated figures.',
+  calendar: 'Google Calendar. Creates events and holds. A person confirms.',
+  notion: 'Notion. Builds dashboards and writes version reports.',
+  slack: 'Slack. Posts updates to a channel. On the roadmap.',
+  openai: 'OpenAI. An alternate model the architecture can route to. On the roadmap.',
+}
+
 /* ---------- shared materials ---------- */
 const WHITE = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82 })
 const PALE = new THREE.MeshStandardMaterial({ color: '#f4f0fb', roughness: 0.9 })
@@ -339,20 +357,27 @@ export function AnandaGyanServer() {
 
         {/* MCP gateway station — a real gatehouse, not a wall segment */}
         <KitModel file="i-building-g" x={-9.5} z={-2} scale={2.4} rotY={Math.PI / 2} />
-        <LogoBillboard logo="mcp" x={-9.5} z={-2} y={4.6} size={2.1} />
+        <LogoBillboard logo="mcp" x={-9.5} z={-2} y={4.6} size={2.1} tip={TIPS.mcp} />
 
         {/* Claude / model station */}
         <KitModel file="f-machine-fortified" x={9.5} z={-2.5} scale={2.4} />
-        <LogoBillboard logo="claude" x={9.5} z={-2.5} y={4.9} size={2.1} />
+        <LogoBillboard logo="claude" x={9.5} z={-2.5} y={4.9} size={2.1} tip={TIPS.claude} />
 
-        {/* RAG pipeline: glass pipes feeding the core */}
+        {/* RAG pipeline: glass pipes feeding the core, with its own icon */}
         <KitModel file="f-pipe-glass-large-long" x={-5} z={3.5} scale={1.9} rotY={0.35} />
         <KitModel file="f-pipe-large-bend" x={5.2} z={3.8} scale={1.9} rotY={-1.2} />
-        <TextBadge text="RAG PIPELINE" x={-5} z={4.2} y={3.2} />
+        <LogoBillboard logo="rag" x={-4.5} z={4.2} y={3.4} size={2.0} tip={TIPS.rag} />
+        <TextBadge text="RAG PIPELINE" x={-4.5} z={4.2} y={1.9} />
 
-        {/* vector database: a proper silo, sized for its importance */}
-        <KitModel file="i-chimney-large" x={7.5} z={7.5} scale={3.0} />
-        <TextBadge text="VECTOR DB · 55,500" x={7.5} z={7.5} y={6.4} size={3.6} />
+        {/* vector database: a low DB stack (no view-blocking tower) + icon */}
+        <mesh position={[7.5, 0.6, 7.5]} material={STEEL}>
+          <cylinderGeometry args={[1.5, 1.6, 1.2, 24]} />
+        </mesh>
+        <mesh position={[7.5, 1.75, 7.5]} material={PALE}>
+          <cylinderGeometry args={[1.5, 1.5, 0.9, 24]} />
+        </mesh>
+        <LogoBillboard logo="vectordb" x={7.5} z={7.5} y={4.4} size={2.0} tip={TIPS.vectordb} />
+        <TextBadge text="VECTOR DB · 55,500" x={7.5} z={7.5} y={2.9} size={3.6} />
 
         {/* OAuth gatehouse */}
         <KitModel file="f-structure-window-wide" x={-11} z={7} scale={2.0} rotY={Math.PI / 2} />
@@ -547,7 +572,14 @@ export function ForkField() {
               scale={2.4}
               rotY={kz < z ? 0 : Math.PI}
             />
-            <LogoBillboard logo={KIOSKS[i].logo} x={kx} z={kz} y={4.6} size={2.1} />
+            <LogoBillboard
+              logo={KIOSKS[i].logo}
+              x={kx}
+              z={kz}
+              y={4.6}
+              size={2.1}
+              tip={TIPS[KIOSKS[i].logo]}
+            />
           </group>
         ))}
       </Suspense>

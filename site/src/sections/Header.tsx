@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react'
 import { scrollToId } from '../lib/useScroll'
+import { openWorksWith } from '../lib/ui'
 
-// Story opens a coming-soon panel; the rest scroll to their section.
-const LINKS: { label: string; id?: string; modal?: 'story' }[] = [
+// Story + Works with open panels; the rest scroll to their section.
+const LINKS: {
+  label: string
+  id?: string
+  modal?: 'story'
+  action?: 'works'
+}[] = [
   { label: 'Story', modal: 'story' },
   { label: 'Proof', id: 'cp3' },
   { label: 'Capabilities', id: 'caps' },
+  { label: 'Works with', action: 'works' },
   { label: 'About', id: 'about' },
 ]
 
@@ -23,12 +30,18 @@ function StoryModal({ onClose }: { onClose: () => void }) {
           <h3>The story behind Gyan.</h3>
           <p className="modal-lede" style={{ margin: '0 auto' }}>
             From Google Cloud Next &rsquo;25 to a year of independent build.
-            Photos from the trip that sparked the idea and the people who
-            shaped the research are on their way here.
+            The trip that sparked the idea, and the people who shaped the
+            research. A fuller story is on its way.
           </p>
           <div className="soon-frames">
-            <div className="soon-frame">At Google Cloud Next &rsquo;25</div>
-            <div className="soon-frame">Building the thesis</div>
+            <figure className="soon-frame">
+              <img src={`${import.meta.env.BASE_URL}story1.jpg`} alt="Saugat at Google Cloud Next 2025" />
+              <figcaption>At Google Cloud Next &rsquo;25</figcaption>
+            </figure>
+            <figure className="soon-frame">
+              <img src={`${import.meta.env.BASE_URL}story2.jpg`} alt="Working on the thesis" />
+              <figcaption>Building the thesis</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -67,6 +80,7 @@ export default function Header() {
               onClick={(e) => {
                 e.preventDefault()
                 if (link.modal) setStory(true)
+                else if (link.action === 'works') openWorksWith()
                 else if (link.id) scrollToId(link.id)
               }}
             >

@@ -233,6 +233,7 @@ export default function DataLine() {
   )
 
   const tipPos = useRef(new THREE.Vector3(4, Y, 2))
+  const connect = useRef(0)
   const glowA = useRef<THREE.Mesh>(null)
   const glowB = useRef<THREE.Mesh>(null)
   const glowCore = useRef<THREE.Mesh>(null)
@@ -264,7 +265,8 @@ export default function DataLine() {
     [],
   )
 
-  useFrame((s) => {
+  useFrame((s, rawDt) => {
+    const dt = Math.min(rawDt, 0.05)
     const t = s.clock.elapsedTime
     const j = journeyAt(scrollState.p)
     const u = scrollState.reduced ? 1 : j.tipU
@@ -300,16 +302,15 @@ export default function DataLine() {
       haloMatB.opacity = parked ? 0.14 + 0.08 * Math.sin(t * 2.4) : 0.1
     }
 
-    // fork branches wake while parked at cp4
-    const flp = scrollState.reduced
-      ? 1
-      : clamp01((u - journey.portU[3] + 0.004) / 0.012)
-    forks.forEach((fg, i) => {
+    // fork branches: ALL connect at once when parked at cp4 (time-based,
+    // not scroll-staggered) for a smooth simultaneous "connect" moment
+    const parkedCp4 = journeyAt(scrollState.p).active === 3
+    const target = scrollState.reduced ? 1 : parkedCp4 ? 1 : 0
+    connect.current = THREE.MathUtils.damp(connect.current, target, 4.5, dt)
+    const c = connect.current
+    forks.forEach((fg) => {
       const total = fg.index ? fg.index.count : 0
-      // stagger scaled to fork count so the LAST fork still completes at flp=1
-      const stag = 0.4
-      const local = clamp01(flp * (1 + stag * (forks.length - 1)) - i * stag)
-      fg.setDrawRange(0, Math.floor(total * local))
+      fg.setDrawRange(0, Math.floor(total * c))
     })
   })
 

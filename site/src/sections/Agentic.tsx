@@ -1,71 +1,79 @@
 import { useReveal } from '../lib/useReveal'
+import { openWorksWith } from '../lib/ui'
 
 type Cap = [string, 'live' | 'road']
 
 const GROUPS: { name: string; sub: string; caps: Cap[] }[] = [
   {
-    name: 'Where it looks',
+    name: 'Where GYAN Looks',
     sub: 'One governed view across everything the company knows.',
     caps: [
-      ['Company knowledge base, 55,500 records', 'live'],
-      ['Pre-authorized doc sets + Google Drive', 'live'],
-      ['Web search', 'live'],
-      ['SQL warehouse', 'road'],
-      ['SharePoint', 'road'],
+      ['Searches a 55,500-record knowledge base', 'live'],
+      ['Reads pre-authorized docs and Google Drive', 'live'],
+      ['Runs live web search', 'live'],
+      ['Queries the SQL Warehouse', 'road'],
+      ['Pulls from SharePoint', 'road'],
     ],
   },
   {
-    name: 'How it thinks',
+    name: 'How GYAN Thinks',
     sub: 'Analytical depth with the receipts attached.',
     caps: [
-      ['Multi-hop analytical queries', 'live'],
-      ['Six-step citation protocol', 'live'],
-      ['Confidence calibration + outlier flags', 'live'],
-      ['Trend detection', 'live'],
-      ['Forecasting, with a human in the loop', 'road'],
+      ['Answers multi-hop analytical queries', 'live'],
+      ['Cites every claim with a Six-Step Protocol', 'live'],
+      ['Calibrates confidence and flags outliers', 'live'],
+      ['Detects trends across the data', 'live'],
+      ['Forecasts, with a Human in the Loop', 'road'],
     ],
   },
   {
-    name: 'What it does',
+    name: 'What GYAN Does',
     sub: 'From insight to finished artifact, without leaving the loop.',
     caps: [
-      ['Notion dashboards + version reports', 'live'],
-      ['Gmail, read + draft', 'live'],
-      ['Google Calendar, create events', 'live'],
-      ['Drive / Docs, create + upload', 'live'],
-      ['Branded slide decks from templates', 'live'],
-      ['Sheets, update + pull', 'live'],
-      ['Slack posts', 'road'],
-      ['Jira + ticketing', 'road'],
-      ['Webhooks', 'road'],
+      ['Builds Notion dashboards and version reports', 'live'],
+      ['Reads and drafts Gmail', 'live'],
+      ['Creates Google Calendar events', 'live'],
+      ['Creates and uploads Drive and Docs', 'live'],
+      ['Designs branded slide decks from templates', 'live'],
+      ['Updates and pulls Sheets', 'live'],
+      ['Posts to Slack', 'road'],
+      ['Files Jira and Ticketing', 'road'],
+      ['Triggers Webhooks', 'road'],
     ],
   },
   {
-    name: 'How it scales',
+    name: 'How GYAN Scales',
     sub: 'An architecture that grows without rewrites.',
     caps: [
-      ['New connectors with zero core-code change', 'live'],
-      ['Human approval on every send, confirm, and RSVP', 'live'],
-      ['Multi-agent workflows', 'road'],
-      ['Specialized sub-agents', 'road'],
-      ['Scheduled + auditing agents', 'road'],
+      ['Adds connectors with zero core-code change', 'live'],
+      ['Requires human approval on every send, confirm, and RSVP', 'live'],
+      ['Runs multi-agent workflows', 'road'],
+      ['Spins up specialized sub-agents', 'road'],
+      ['Operates Scheduled and Auditing Agents', 'road'],
     ],
   },
   {
-    name: 'How it stays safe',
+    name: 'How GYAN Stays Safe',
     sub: 'Access is scoped, delegated, and revocable.',
     caps: [
-      ['OAuth 2.0 delegated access', 'live'],
-      ['Per-project scoped tools', 'live'],
-      ['Credentials isolated, never in code', 'live'],
-      ['HIPAA · SOX · GDPR alignment', 'road'],
+      ['Delegates access through OAuth 2.0', 'live'],
+      ['Scopes tools per project', 'live'],
+      ['Isolates credentials, never in code', 'live'],
+      ['Aligns with HIPAA, SOX, and GDPR', 'road'],
     ],
   },
+]
+
+// a "works with" logo strip — second entry point into the integrations modal
+const STRIP = [
+  'gmail', 'drive', 'sheets', 'calendar', 'notion', 'slack',
+  'claude', 'openai', 'gemini', 'github', 'vercel', 'mcp',
 ]
 
 export default function Agentic() {
   const introRef = useReveal<HTMLDivElement>()
   const gridRef = useReveal<HTMLDivElement>('top 78%')
+  const base = import.meta.env.BASE_URL
   return (
     <section id="caps" data-node="caps">
       <div className="agentic-intro" ref={introRef}>
@@ -73,9 +81,9 @@ export default function Agentic() {
           <span className="kicker" data-r>
             The full capability map
           </span>
-          <h2 data-r>Everything it does, tagged honestly.</h2>
+          <h2 data-r>Everything GYAN does, tagged honestly.</h2>
           <p className="lede" data-r>
-            Gyan drafts, creates, and files on its own. A person still sends,
+            GYAN drafts, creates, and files on its own. A person still sends,
             confirms, and approves. Every capability below is marked for what
             it is today: live, or on the roadmap.
           </p>
@@ -108,6 +116,17 @@ export default function Agentic() {
             </div>
           ))}
         </div>
+
+        {/* Works-with strip: click anywhere to open the full integration list */}
+        <button className="works-strip" onClick={openWorksWith}>
+          <span className="works-label">Works with</span>
+          <span className="works-logos">
+            {STRIP.map((l) => (
+              <img key={l} src={`${base}logos/${l}.svg`} alt="" />
+            ))}
+          </span>
+          <span className="works-cta">See all 20+ integrations ↗</span>
+        </button>
       </div>
     </section>
   )

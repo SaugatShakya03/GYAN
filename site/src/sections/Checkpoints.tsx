@@ -3,6 +3,18 @@
 // card; others collapse to number + title. Cards never fly off screen.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { journeyAt, scrollState, localOf } from '../lib/store'
+import { openWorksWith } from '../lib/ui'
+
+// jump straight to a checkpoint's parked position when its list row is clicked
+function jumpToCp(id: string) {
+  const el = document.getElementById(id)
+  if (!el) return
+  const y = el.offsetTop + el.offsetHeight * 0.26
+  const L = (window as unknown as { __gyanLenis?: { scrollTo: (y: number, o?: object) => void } })
+    .__gyanLenis
+  if (L) L.scrollTo(y, { duration: 1.4 })
+  else window.scrollTo({ top: y, behavior: 'smooth' })
+}
 
 interface CP {
   num: string
@@ -11,7 +23,7 @@ interface CP {
   title: string
   body: ReactNode
   quote?: string
-  action?: { label: string; modal: 'inside' | 'proof' | 'integrations' }
+  action?: { label: string; modal: 'inside' | 'proof' | 'works' }
   note?: string
 }
 
@@ -73,7 +85,7 @@ const CPS: CP[] = [
         the building without a human.
       </>
     ),
-    action: { label: 'See all integrations', modal: 'integrations' },
+    action: { label: 'See all 20+ integrations', modal: 'works' },
   },
   {
     num: '05',
@@ -216,103 +228,6 @@ const COMPONENTS: { tag: string; name: string; body: ReactNode }[] = [
   },
 ]
 
-type Tool = { logo: string; name: string; live: boolean }
-const INTEGRATIONS: { cat: string; tools: Tool[] }[] = [
-  {
-    cat: 'Google Workspace',
-    tools: [
-      { logo: 'gmail', name: 'Gmail', live: true },
-      { logo: 'drive', name: 'Drive', live: true },
-      { logo: 'docs', name: 'Docs', live: true },
-      { logo: 'sheets', name: 'Sheets', live: true },
-      { logo: 'calendar', name: 'Calendar', live: true },
-      { logo: 'slides', name: 'Slides', live: false },
-      { logo: 'forms', name: 'Forms', live: false },
-    ],
-  },
-  {
-    cat: 'AI models',
-    tools: [
-      { logo: 'claude', name: 'Claude Sonnet 4.6', live: true },
-      { logo: 'openai', name: 'OpenAI', live: false },
-      { logo: 'gemini', name: 'Gemini', live: false },
-    ],
-  },
-  {
-    cat: 'Productivity',
-    tools: [
-      { logo: 'notion', name: 'Notion', live: true },
-      { logo: 'slack', name: 'Slack', live: false },
-    ],
-  },
-  {
-    cat: 'Developer & infrastructure',
-    tools: [
-      { logo: 'mcp', name: 'MCP servers', live: true },
-      { logo: 'github', name: 'GitHub', live: false },
-      { logo: 'vercel', name: 'Vercel', live: false },
-      { logo: 'n8n', name: 'n8n', live: false },
-    ],
-  },
-  {
-    cat: 'Microsoft 365',
-    tools: [
-      { logo: 'outlook', name: 'Outlook', live: false },
-      { logo: 'onedrive', name: 'OneDrive', live: false },
-      { logo: 'word', name: 'Word', live: false },
-      { logo: 'excel', name: 'Excel', live: false },
-      { logo: 'powerpoint', name: 'PowerPoint', live: false },
-    ],
-  },
-]
-
-function IntegrationsModal({ onClose }: { onClose: () => void }) {
-  const base = import.meta.env.BASE_URL
-  return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal modal-wide" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-x" onClick={onClose} aria-label="Close">
-          ×
-        </button>
-        <div className="modal-brand">
-          GYA<b>N</b>
-        </div>
-        <span className="kicker">The integration surface</span>
-        <h3>One governed hub, across the tools an enterprise runs on.</h3>
-        <p className="modal-lede">
-          Because the architecture is modular, a new connector is a
-          configuration change, not a rewrite. Live today, or on the roadmap,
-          every action stays scoped and logged.
-        </p>
-        <div className="legend" style={{ marginBottom: 22 }}>
-          <span className="live">
-            <i /> Live today
-          </span>
-          <span className="road">
-            <i /> On the roadmap
-          </span>
-        </div>
-        {INTEGRATIONS.map((group) => (
-          <div className="int-group" key={group.cat}>
-            <h4>{group.cat}</h4>
-            <div className="int-grid">
-              {group.tools.map((t) => (
-                <div
-                  className={`int-tool${t.live ? ' live' : ''}`}
-                  key={t.name}
-                >
-                  <img src={`${base}logos/${t.logo}.svg`} alt="" />
-                  <span>{t.name}</span>
-                  <i className={t.live ? 'dot-live' : 'dot-road'} />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 function InsideModal({ onClose }: { onClose: () => void }) {
   return (
@@ -378,9 +293,7 @@ function InsideModal({ onClose }: { onClose: () => void }) {
 export default function Checkpoints() {
   const [active, setActive] = useState(-1)
   const [visible, setVisible] = useState(false)
-  const [modal, setModal] = useState<
-    null | 'inside' | 'proof' | 'integrations'
-  >(null)
+  const [modal, setModal] = useState<null | 'inside' | 'proof'>(null)
   const raf = useRef(0)
 
   useEffect(() => {
@@ -423,10 +336,14 @@ export default function Checkpoints() {
           const isActive = i === active
           return (
             <div key={cp.num} className={`cp-item${isActive ? ' active' : ''}`}>
-              <div className="cp-row">
+              <button
+                className="cp-row"
+                onClick={() => jumpToCp(`cp${i + 1}`)}
+                aria-label={`Jump to ${cp.short}`}
+              >
                 <span className="cp-num">{cp.num}</span>
                 <span className="cp-short">{cp.short}</span>
-              </div>
+              </button>
               <div className="cp-card">
                 <span className="cp-kicker">{cp.kicker}</span>
                 <h3>{cp.title}</h3>
@@ -435,7 +352,11 @@ export default function Checkpoints() {
                 {cp.action && (
                   <button
                     className="btn btn-ghost cp-action"
-                    onClick={() => setModal(cp.action!.modal)}
+                    onClick={() =>
+                      cp.action!.modal === 'works'
+                        ? openWorksWith()
+                        : setModal(cp.action!.modal as 'inside' | 'proof')
+                    }
                   >
                     <i className="cp-pulse" />
                     {cp.action.label} ↗
@@ -450,9 +371,6 @@ export default function Checkpoints() {
 
       {modal === 'proof' && <ProofModal onClose={() => setModal(null)} />}
       {modal === 'inside' && <InsideModal onClose={() => setModal(null)} />}
-      {modal === 'integrations' && (
-        <IntegrationsModal onClose={() => setModal(null)} />
-      )}
     </>
   )
 }
